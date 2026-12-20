@@ -1,0 +1,610 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIRELI | اليدوية</title>
+  <style>
+    :root {
+      --bg-main: #fff7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #fce8ef;
+      --pink-light: #f4d6df;
+      --pink-accent: #d98fa7;
+      --pink-deep: #b5657d;
+      --wine-dark: #5e2738;
+      --text-main: #3b1924;
+      --text-muted: #7c5260;
+      --border-pink: #f0c7d3;
+      --wa-green: #1fa855;
+      --wa-green-dark: #168542;
+      --shadow-soft: 0 12px 30px rgba(94, 39, 56, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #fff5f8 0%, #fdecf2 50%, #fff9fb 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* شاشة البداية VIRELI */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fff0f5 0%, #f8dce6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--wine-dark);
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .splash-sub {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--pink-deep);
+      letter-spacing: 0.08em;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #f9dfe8 0%, #fff2f6 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--wine-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* عندما لا يكون هناك منتجات مختارة، يأخذ قسم المنتجات العرض الكامل */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* يظهر قسم تفاصيل الطلب بجانب المنتجات فقط بعد اختيار منتج */
+    .main-grid.has-order {
+      grid-template-columns: 1.45fr 1fr;
+    }
+
+    /* قسم المنتجات (زهري) */
+    .products-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-pink);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg-soft);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border-pink);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(181, 101, 125, 0.14);
+    }
+
+    .product-image-wrap {
+      width: 100%;
+      height: 190px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .product-category {
+      display: inline-block;
+      align-self: center;
+      background: var(--bg-soft);
+      color: var(--pink-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+    }
+
+    .btn-add {
+      margin-top: auto;
+      background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-add:hover {
+      opacity: 0.92;
+    }
+
+    /* قسم تفاصيل الطلب (أسود - مخفي حتى يطلب الزبون) */
+    .order-card {
+      display: none;
+      background: #141414;
+      color: #ffffff;
+      border: 1px solid #2b2b2b;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 20px;
+    }
+
+    .order-card.visible {
+      display: block;
+    }
+
+    .order-card .section-title {
+      color: #ffffff;
+      border-bottom: 1px solid #2f2f2f;
+    }
+
+    .cart-items {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #1f1f1f;
+      border: 1px solid #303030;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #ffffff;
+    }
+
+    .cart-item-price {
+      font-size: 0.84rem;
+      color: #cccccc;
+    }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #444444;
+      background: #2a2a2a;
+      color: #ffffff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .qty-btn:hover {
+      background: #3a3a3a;
+    }
+
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f0f0f0;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #3d3d3d;
+      background: #1f1f1f;
+      color: #ffffff;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .form-group input::placeholder {
+      color: #8f8f8f;
+    }
+
+    .form-group input:focus {
+      border-color: #ffffff;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #222222;
+      border: 1px solid #363636;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 16px 0 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: var(--wa-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-green-dark);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      text-align: center;
+      color: #ffd1dc;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid,
+      .main-grid.has-order {
+        grid-template-columns: 1fr;
+      }
+      .order-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة البداية -->
+  <div id="splash-screen">
+    <div class="splash-logo">VIRELI</div>
+    <div class="splash-sub">حقيبة كلاسيكية يدوية</div>
+  </div>
+
+  <div class="container">
+    <header class="hero-banner">
+      <h1>حقيبة كلاسيكية Crochet bags</h1>
+      <p>تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.</p>
+    </header>
+
+    <main id="main-grid" class="main-grid">
+      <!-- قسم المنتجات المتاحة للطلب (زهري) -->
+      <section class="products-section">
+        <h2 class="section-title">المنتجات المتاحة للطلب</h2>
+        <div class="products-grid">
+          {% for product in products %}
+            <article class="product-card">
+              <div class="product-image-wrap">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                  <span style="color:#b5657d;font-weight:600;">VIRELI</span>
+                {% endif %}
+              </div>
+              <div class="product-body">
+                {% if product.category %}
+                  <span class="product-category">{{ product.category }}</span>
+                {% endif %}
+                <h3 class="product-name">{{ product.name }}</h3>
+                <div class="product-price">{{ product.price }}</div>
+                <button
+                  type="button"
+                  class="btn-add"
+                  onclick="addToCart('{{ product.id }}', '{{ product.name|escapejs }}', {{ product.price }})"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </article>
+          {% empty %}
+            <p style="color:#7c5260;">لا توجد منتجات مضافة حالياً.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- قسم تفاصيل الطلب (أسود - يظهر بعد الضغط على اطلب الآن) -->
+      <aside id="order-card" class="order-card">
+        <h2 class="section-title">تفاصيل الطلب</h2>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <form id="order-form">
+          <div class="form-group">
+            <label for="customer-name">الاسم</label>
+            <input type="text" id="customer-name" placeholder="أدخل اسمك الكامل" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customer-phone">رقم الهاتف (لبنان 961+)</label>
+            <input type="tel" id="customer-phone" placeholder="مثال: 70123456" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customer-address">العنوان (اختياري - يتم الاتفاق عليه لاحقاً)</label>
+            <input type="text" id="customer-address" placeholder="يمكن إضافته لاحقاً بعد الاتفاق" />
+          </div>
+
+          <div class="total-row">
+            <span>المجموع:</span>
+            <span id="cart-total">0.00</span>
+          </div>
+
+          <button type="submit" class="btn-wa">تأكيد وإرسال إلى واتساب</button>
+          <div id="status-msg" class="status-msg"></div>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // رقم واتساب الأساسي الموحّد (ضع رقم صاحب المتجر مع رمز الدولة بدون + أو فراغات)
+    const PRIMARY_RECEIVER_NUMBER = "96178958607";
+
+    // إخفاء شاشة البداية بعد 2.7 ثانية
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const splash = document.getElementById("splash-screen");
+        if (splash) splash.classList.add("hidden");
+      }, 2700);
+    });
+
+    const cart = [];
+    const mainGridEl = document.getElementById("main-grid");
+    const orderCardEl = document.getElementById("order-card");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalEl = document.getElementById("cart-total");
+    const orderFormEl = document.getElementById("order-form");
+    const statusMsgEl = document.getElementById("status-msg");
+
+    function updateOrderVisibility() {
+      const hasItems = cart.length > 0;
+      orderCardEl.classList.toggle("visible", hasItems);
+      mainGridEl.classList.toggle("has-order", hasItems);
+    }
+
+    function addToCart(id, name, price) {
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price: Number(price), qty: 1 });
+      }
+      statusMsgEl.textContent = "";
+      renderCart();
+      orderCardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex((item) => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      updateOrderVisibility();
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = "";
+        cartTotalEl.textContent = "0.00";
+        return;
+      }
+
+      let total = 0;
+      cartItemsEl.innerHTML = cart
+        .map((item) => {
+          const itemTotal = item.price * item.qty;
+          total += itemTotal;
+          return `
+            <div class="cart-item">
+              <div class="cart-item-info">
+                <span class="cart-item-name">${item.name}</span>
+                <span class="cart-item-price">${item.price.toFixed(2)}</span>
+              </div>
+              <div class="cart-controls">
+                <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                <span class="qty-val">${item.qty}</span>
+                <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      cartTotalEl.textContent = total.toFixed(2);
+    }
+
+    function buildWhatsAppUrl(name, address, rawPhone) {
+      const cleanPhone = rawPhone.replace(/\D/g, "");
+      const formattedCustomerPhone = cleanPhone.startsWith("961")
+        ? `+${cleanPhone}`
+        : `+961${cleanPhone}`;
+
+      const itemsLines = cart
+        .map((item) => `- ${item.name} (x${item.qty}) : ${(item.price * item.qty).toFixed(2)}`)
+        .join("\n");
+
+      const totalPrice = cart
+        .reduce((sum, item) => sum + item.price * item.qty, 0)
+        .toFixed(2);
+
+      const addressLine = address ? `العنوان: ${address}\n` : `العنوان: سيتم الاتفاق عليه لاحقاً\n`;
+
+      const message =
+        `طلب جديد من متجر VIRELI\n` +
+        `الاسم: ${name}\n` +
+        `رقم الهاتف: ${formattedCustomerPhone}\n` +
+        addressLine +
+        `المنتجات:\n${itemsLines}\n` +
+        `المجموع: ${totalPrice}`;
+
+      const cleanReceiver = PRIMARY_RECEIVER_NUMBER.replace(/\D/g, "");
+      return `https://wa.me/${cleanReceiver}?text=${encodeURIComponent(message)}`;
+    }
+
+    orderFormEl.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("customer-name").value.trim();
+      const rawPhone = document.getElementById("customer-phone").value.trim().replace(/\D/g, "");
+      const address = document.getElementById("customer-address").value.trim();
+
+      if (cart.length === 0) {
+        statusMsgEl.textContent = "يرجى اختيار منتج واحد على الأقل قبل الإرسال.";
+        return;
+      }
+
+      if (!name || !rawPhone) {
+        statusMsgEl.textContent = "يرجى تعبئة الاسم ورقم الهاتف.";
+        return;
+      }
+
+      const waUrl = buildWhatsAppUrl(name, address, rawPhone);
+      statusMsgEl.textContent = "جاري فتح واتساب لإرسال الطلب...";
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
