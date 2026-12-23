@@ -211,7 +211,7 @@
       border: 1px solid var(--border-pink);
       border-radius: 24px;
       padding: 24px 28px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-wrap: wrap;
@@ -242,6 +242,66 @@
       font-weight: 800;
       font-size: 0.9rem;
       box-shadow: 0 4px 14px rgba(181, 101, 125, 0.1);
+    }
+
+    /* بطاقة جزدان كروشيه مميز */
+    .wallet-showcase {
+      background: linear-gradient(125deg, #ffffff 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wallet-visual {
+      width: 96px;
+      height: 74px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink-light), var(--pink-accent));
+      border: 1px solid var(--border-pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--wine-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 16px rgba(181, 101, 125, 0.16);
+      flex-shrink: 0;
+    }
+
+    .wallet-info {
+      flex: 1 1 260px;
+    }
+
+    .wallet-tag {
+      display: inline-block;
+      background: var(--bg-card);
+      color: var(--pink-deep);
+      border: 1px solid var(--border-pink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .wallet-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--wine-dark);
+    }
+
+    .wallet-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* تخطيط الصفحة: تفاصيل الطلب + المنتجات */
@@ -323,12 +383,43 @@
       margin-bottom: 12px;
     }
 
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
     label {
       display: block;
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--wine-dark);
-      margin-bottom: 5px;
+      margin-bottom: 0;
+    }
+
+    .btn-location {
+      border: 1px solid var(--border-pink);
+      background: var(--bg-soft);
+      color: var(--wine-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-location:hover:not(:disabled) {
+      background: var(--pink-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-location:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     input {
@@ -508,6 +599,21 @@
       <div class="badge-pink" id="cart-count-badge">0 طلب</div>
     </header>
 
+    <!-- جزدان كروشيه بجانب الواجهة -->
+    <section class="wallet-showcase" aria-label="Crochet Wallet">
+      <div class="wallet-visual">
+        <span>CROCHET</span>
+        <span>WALLET</span>
+      </div>
+      <div class="wallet-info">
+        <span class="wallet-tag" data-i18n="walletTag">كروشيه يدوي</span>
+        <h2 class="wallet-title" data-i18n="walletTitle">جزدان كروشيه أنيق</h2>
+        <p class="wallet-desc" data-i18n="walletDesc">
+          تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.
+        </p>
+      </div>
+    </section>
+
     <div class="store-layout">
       <!-- قسم تفاصيل الطلب -->
       <aside class="panel">
@@ -521,17 +627,26 @@
           </div>
 
           <div class="form-group">
-            <label for="customer-name" data-i18n="nameLabel">الاسم</label>
+            <div class="label-row">
+              <label for="customer-name" data-i18n="nameLabel">الاسم</label>
+            </div>
             <input type="text" id="customer-name" name="customer_name" data-i18n-placeholder="namePlaceholder" placeholder="أدخل اسمك الكامل" required />
           </div>
 
           <div class="form-group">
-            <label for="customer-address" data-i18n="addressLabel">العنوان</label>
-            <input type="text" id="customer-address" name="customer_address" data-i18n-placeholder="addressPlaceholder" placeholder="المدينة / المنطقة / الشارع" required />
+            <div class="label-row">
+              <label for="customer-address" data-i18n="addressLabel">العنوان</label>
+              <button type="button" class="btn-location" id="use-location-btn" data-i18n="useLocationBtn">
+                📍 تحديد الموقع
+              </button>
+            </div>
+            <input type="text" id="customer-address" name="customer_address" data-i18n-placeholder="addressPlaceholder" placeholder="المدينة / المنطقة / الشارع أو اضغط تحديد الموقع" required />
           </div>
 
           <div class="form-group">
-            <label for="customer-phone" data-i18n="phoneLabel">رقم الهاتف (لبنان +961)</label>
+            <div class="label-row">
+              <label for="customer-phone" data-i18n="phoneLabel">رقم الهاتف (لبنان +961)</label>
+            </div>
             <input type="tel" id="customer-phone" name="customer_phone" placeholder="70175238" required />
           </div>
 
@@ -612,12 +727,17 @@
         splashSub: "أناقة تُصنع بحب",
         brandTitle: "حقيبة كلاسيكية Crochet bags",
         brandSub: "تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.",
+        walletTag: "كروشيه يدوي",
+        walletTitle: "جزدان كروشيه أنيق",
+        walletDesc: "تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.",
         orderDetailsTitle: "تفاصيل الطلب",
         emptyCart: "لم تختر منتجات بعد.",
         nameLabel: "الاسم",
         namePlaceholder: "أدخل اسمك الكامل",
         addressLabel: "العنوان",
-        addressPlaceholder: "المدينة / المنطقة / الشارع",
+        useLocationBtn: "📍 تحديد الموقع",
+        locatingBtn: "جاري التحديد...",
+        addressPlaceholder: "المدينة / المنطقة / الشارع أو اضغط تحديد الموقع",
         phoneLabel: "رقم الهاتف (لبنان +961)",
         totalLabel: "المجموع:",
         sendWhatsappBtn: "تأكيد وإرسال إلى واتساب",
@@ -627,12 +747,15 @@
         singleOrder: "1 طلب",
         multiOrders: (n) => `${n} طلبات`,
         addedMsg: (name) => `تمت إضافة "${name}" إلى الطلب.`,
+        locationSuccessMsg: "تم وضع رابط موقعك في حقل العنوان بنجاح.",
+        locationDeniedMsg: "تعذر الوصول للموقع. تأكد من السماح باللوكيشن أو اكتب العنوان يدوياً.",
+        locationUnsupportedMsg: "متصفحك لا يدعم تحديد الموقع، يرجى كتابة العنوان يدوياً.",
         selectProductMsg: "يرجى اختيار منتج واحد على الأقل قبل الإرسال.",
         fillFieldsMsg: "يرجى تعبئة الاسم والعنوان ورقم الهاتف.",
         openingWaMsg: "تم تجهيز الطلب على الرقم الأساسي وجارٍ فتح واتساب...",
         waHeader: "طلب جديد - متجر VIRELI",
         waName: "الاسم",
-        waAddress: "العنوان",
+        waAddress: "العنوان / الموقع",
         waPhone: "رقم الهاتف",
         waProducts: "المنتجات",
         waTotal: "المجموع"
@@ -644,12 +767,17 @@
         splashSub: "Elegance crafted with love",
         brandTitle: "Classic Crochet Bags",
         brandSub: "Carefully curated pieces blending classic elegance with warm handmade crochet.",
+        walletTag: "Handmade Crochet",
+        walletTitle: "Classic Crochet Wallet",
+        walletDesc: "Soft design made to pair easily with everyday crochet bags.",
         orderDetailsTitle: "Order Details",
         emptyCart: "No items selected yet.",
         nameLabel: "Name",
         namePlaceholder: "Enter your full name",
         addressLabel: "Address",
-        addressPlaceholder: "City / Area / Street",
+        useLocationBtn: "📍 Use Location",
+        locatingBtn: "Locating...",
+        addressPlaceholder: "City / Area / Street or tap Use Location",
         phoneLabel: "Phone Number (Lebanon +961)",
         totalLabel: "Total:",
         sendWhatsappBtn: "Confirm & Send via WhatsApp",
@@ -659,12 +787,15 @@
         singleOrder: "1 order",
         multiOrders: (n) => `${n} orders`,
         addedMsg: (name) => `"${name}" added to your order.`,
+        locationSuccessMsg: "Your location link has been added to the address field.",
+        locationDeniedMsg: "Could not access location. Please allow location permission or type your address.",
+        locationUnsupportedMsg: "Location is not supported by your browser; please enter your address.",
         selectProductMsg: "Please select at least one product before sending.",
         fillFieldsMsg: "Please enter your name, address, and phone number.",
         openingWaMsg: "Order prepared and opening WhatsApp...",
         waHeader: "New Order - VIRELI Store",
         waName: "Name",
-        waAddress: "Address",
+        waAddress: "Address / Location",
         waPhone: "Phone",
         waProducts: "Products",
         waTotal: "Total"
@@ -679,12 +810,15 @@
     }
 
     let cart = [];
+    let isLocating = false;
 
     const cartItemsEl = document.getElementById("cart-items");
     const cartTotalEl = document.getElementById("cart-total");
     const cartCountBadgeEl = document.getElementById("cart-count-badge");
     const statusMsgEl = document.getElementById("status-msg");
     const orderFormEl = document.getElementById("order-form");
+    const useLocationBtnEl = document.getElementById("use-location-btn");
+    const addressInputEl = document.getElementById("customer-address");
 
     function applyStaticTranslations() {
       const dict = t();
@@ -693,6 +827,10 @@
       document.title = dict.pageTitle;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (el === useLocationBtnEl && isLocating) {
+          el.textContent = dict.locatingBtn;
+          return;
+        }
         const key = el.getAttribute("data-i18n");
         if (typeof dict[key] === "string") {
           el.textContent = dict[key];
@@ -719,6 +857,40 @@
       applyStaticTranslations();
       renderCart();
     };
+
+    if (useLocationBtnEl) {
+      useLocationBtnEl.addEventListener("click", function () {
+        const dict = t();
+        if (!navigator.geolocation) {
+          statusMsgEl.textContent = dict.locationUnsupportedMsg;
+          return;
+        }
+
+        isLocating = true;
+        useLocationBtnEl.disabled = true;
+        useLocationBtnEl.textContent = dict.locatingBtn;
+        statusMsgEl.textContent = "";
+
+        navigator.geolocation.getCurrentPosition(
+          function (position) {
+            const lat = position.coords.latitude.toFixed(6);
+            const lng = position.coords.longitude.toFixed(6);
+            addressInputEl.value = `https://maps.google.com/?q=${lat},${lng}`;
+            isLocating = false;
+            useLocationBtnEl.disabled = false;
+            useLocationBtnEl.textContent = t().useLocationBtn;
+            statusMsgEl.textContent = t().locationSuccessMsg;
+          },
+          function () {
+            isLocating = false;
+            useLocationBtnEl.disabled = false;
+            useLocationBtnEl.textContent = t().useLocationBtn;
+            statusMsgEl.textContent = t().locationDeniedMsg;
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      });
+    }
 
     function renderCart() {
       const dict = t();
@@ -805,7 +977,7 @@
       const dict = t();
 
       const name = document.getElementById("customer-name").value.trim();
-      const address = document.getElementById("customer-address").value.trim();
+      const address = addressInputEl.value.trim();
       const rawPhone = document.getElementById("customer-phone").value.trim().replace(/\D/g, "");
 
       if (cart.length === 0) {
