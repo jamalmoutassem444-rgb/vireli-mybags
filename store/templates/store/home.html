@@ -1,18 +1,18 @@
-
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIRELI | اليدوية</title>
+  <title>VIRELI | متجر الحقائب اليدوية</title>
   <style>
     :root {
       --bg-main: #fff7fa;
       --bg-card: #ffffff;
       --bg-soft: #fce8ef;
-      --pink-light: #f4d6df;
-      --pink-accent: #d98fa7;
+      --pink-light: #f4d6dc;
+      --pink-accent: #d98fa2;
       --pink-deep: #b5657d;
       --wine-dark: #5e2738;
       --text-main: #3b1924;
@@ -20,7 +20,7 @@
       --border-pink: #f0c7d3;
       --wa-green: #1fa855;
       --wa-green-dark: #168542;
-      --shadow-soft: 0 12px 30px rgba(94, 39, 56, 0.08);
+      --shadow-soft: 0 12px 30px rgba(181, 101, 125, 0.14);
     }
 
     * {
@@ -30,99 +30,235 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #fff5f8 0%, #fdecf2 50%, #fff9fb 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #fff6f9 0%, #fffafb 55%, #fdeef3 100%);
       color: var(--text-main);
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* شاشة البداية VIRELI */
+    /* خلفية كلمات VIRELI المتكررة بلمسة زهري خفيفة */
+    .vireli-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      background-image: repeating-linear-gradient(
+        -25deg,
+        transparent,
+        transparent 95px,
+        var(--pink-accent) 95px,
+        var(--pink-accent) 96px
+      );
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: space-around;
+      gap: 48px;
+      padding: 24px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      font-size: 1.55rem;
+      color: var(--pink-deep);
+      transform: rotate(-12deg) scale(1.15);
+    }
+
+    /* شاشة البداية (تظهر لمدة 2.7 ثانية تقريباً مع كلمة VIRELI كبيرة) */
     #splash-screen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #fff0f5 0%, #f8dce6 100%);
+      background: radial-gradient(circle at center, #7d364d 0%, #4d1c2c 58%, #290d17 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 9999;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      opacity: 1;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
-    #splash-screen.hidden {
+    #splash-screen.hide {
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
     }
 
-    .splash-logo {
-      font-size: clamp(3rem, 10vw, 5.5rem);
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      color: var(--wine-dark);
-      animation: fadeUp 0.9s ease forwards;
+    .splash-brand-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 32px 46px;
+      border-radius: 28px;
+      background: rgba(255, 248, 250, 0.08);
+      border: 1px solid rgba(244, 214, 220, 0.42);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
+      animation: splashEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-word-en {
+      font-size: clamp(3.2rem, 11vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: 10px;
+      color: var(--pink-light);
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 8px 28px rgba(244, 214, 220, 0.3);
+      animation: wordGlow 2.2s ease-in-out infinite alternate;
+    }
+
+    .splash-line {
+      width: 90px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--pink-light), var(--pink-accent), transparent);
+      animation: lineExpand 1.15s ease forwards;
     }
 
     .splash-sub {
-      margin-top: 10px;
-      font-size: 1rem;
-      color: var(--pink-deep);
-      letter-spacing: 0.08em;
-      animation: fadeUp 1.2s ease forwards;
+      font-size: 0.92rem;
+      color: var(--pink-light);
+      opacity: 0.9;
+      letter-spacing: 1px;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes splashEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .container {
-      max-width: 1180px;
+    @keyframes wordGlow {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes lineExpand {
+      0% {
+        width: 0;
+        opacity: 0;
+      }
+      100% {
+        width: 120px;
+        opacity: 1;
+      }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 24px 18px 52px;
+      animation: pageFadeUp 0.65s ease;
     }
 
-    .hero-banner {
-      background: linear-gradient(135deg, #f9dfe8 0%, #fff2f6 100%);
+    @keyframes pageFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* شريط اختيار اللغة */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border-pink);
+      background: var(--bg-card);
+      color: var(--wine-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(181, 101, 125, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+      color: #ffffff;
+      border-color: var(--pink-deep);
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(125deg, var(--pink-light) 0%, var(--bg-soft) 58%, #ffffff 100%);
       border: 1px solid var(--border-pink);
       border-radius: 24px;
-      padding: 36px 28px;
-      text-align: center;
+      padding: 24px 28px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow-soft);
-      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .hero-banner h1 {
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 800;
       color: var(--wine-dark);
-      margin-bottom: 10px;
     }
 
-    .hero-banner p {
+    .brand-sub {
       color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 650px;
-      margin: 0 auto;
+      margin-top: 6px;
+      font-size: 0.98rem;
       line-height: 1.6;
     }
 
-    /* عندما لا يكون هناك منتجات مختارة، يأخذ قسم المنتجات العرض الكامل */
-    .main-grid {
+    .badge-pink {
+      background-color: var(--bg-card);
+      color: var(--pink-deep);
+      border: 1px solid var(--border-pink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(181, 101, 125, 0.1);
+    }
+
+    /* تخطيط الصفحة: تفاصيل الطلب + المنتجات */
+    .store-layout {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 365px 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    /* يظهر قسم تفاصيل الطلب بجانب المنتجات فقط بعد اختيار منتج */
-    .main-grid.has-order {
-      grid-template-columns: 1.45fr 1fr;
+    @media (max-width: 900px) {
+      .store-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* قسم المنتجات (زهري) */
-    .products-section {
+    .panel {
       background: var(--bg-card);
       border: 1px solid var(--border-pink);
       border-radius: 22px;
@@ -130,453 +266,535 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
+    .panel-title {
+      font-size: 1.18rem;
+      font-weight: 800;
       color: var(--wine-dark);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 10px;
-      border-bottom: 2px solid var(--bg-soft);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .product-card {
-      background: var(--bg-main);
-      border: 1px solid var(--border-pink);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 20px rgba(181, 101, 125, 0.14);
-    }
-
-    .product-image-wrap {
-      width: 100%;
-      height: 190px;
-      background: var(--bg-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .product-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .product-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: center;
-      flex: 1;
-    }
-
-    .product-category {
-      display: inline-block;
-      align-self: center;
-      background: var(--bg-soft);
-      color: var(--pink-deep);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .product-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .product-price {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--wine-dark);
-    }
-
-    .btn-add {
-      margin-top: auto;
-      background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .btn-add:hover {
-      opacity: 0.92;
-    }
-
-    /* قسم تفاصيل الطلب (أسود - مخفي حتى يطلب الزبون) */
-    .order-card {
-      display: none;
-      background: #141414;
-      color: #ffffff;
-      border: 1px solid #2b2b2b;
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-      position: sticky;
-      top: 20px;
-    }
-
-    .order-card.visible {
-      display: block;
-    }
-
-    .order-card .section-title {
-      color: #ffffff;
-      border-bottom: 1px solid #2f2f2f;
+      border-bottom: 1px dashed var(--border-pink);
     }
 
     .cart-items {
-      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-bottom: 16px;
+      max-height: 240px;
+      overflow-y: auto;
     }
 
     .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #1f1f1f;
-      border: 1px solid #303030;
-      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
       padding: 10px 12px;
-    }
-
-    .cart-item-info {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
     }
 
-    .cart-item-name {
-      font-weight: 600;
-      font-size: 0.94rem;
-      color: #ffffff;
-    }
-
-    .cart-item-price {
-      font-size: 0.84rem;
-      color: #cccccc;
-    }
-
-    .cart-controls {
+    .qty-controls {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .qty-btn {
-      width: 26px;
-      height: 26px;
-      border: 1px solid #444444;
-      background: #2a2a2a;
-      color: #ffffff;
-      border-radius: 8px;
-      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-card);
+      color: var(--wine-dark);
       font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
     }
 
     .qty-btn:hover {
-      background: #3a3a3a;
-    }
-
-    .qty-val {
-      min-width: 20px;
-      text-align: center;
-      font-weight: 600;
-      color: #ffffff;
+      background: var(--pink-light);
+      transform: scale(1.05);
     }
 
     .form-group {
       margin-bottom: 12px;
     }
 
-    .form-group label {
+    label {
       display: block;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #f0f0f0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      margin-bottom: 5px;
     }
 
-    .form-group input {
+    input {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid #3d3d3d;
-      background: #1f1f1f;
-      color: #ffffff;
-      font-size: 0.94rem;
+      border-radius: 13px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .form-group input::placeholder {
-      color: #8f8f8f;
+    input:focus {
+      border-color: var(--pink-accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 143, 162, 0.2);
     }
 
-    .form-group input:focus {
-      border-color: #ffffff;
-    }
-
-    .total-row {
+    .total-box {
+      background: linear-gradient(120deg, var(--bg-soft), var(--pink-light));
+      border: 1px solid var(--border-pink);
+      border-radius: 15px;
+      padding: 13px 15px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      background: #222222;
-      border: 1px solid #363636;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 16px 0 14px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #ffffff;
+      align-items: center;
+      font-weight: 800;
+      color: var(--wine-dark);
+      margin: 14px 0;
     }
 
     .btn-wa {
       width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 13px 16px;
       background: var(--wa-green);
       color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s ease;
+      box-shadow: 0 8px 20px rgba(31, 168, 85, 0.22);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .btn-wa:hover {
       background: var(--wa-green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(22, 133, 66, 0.28);
     }
 
     .status-msg {
       margin-top: 10px;
       font-size: 0.88rem;
-      text-align: center;
-      color: #ffd1dc;
+      color: var(--wine-dark);
+      min-height: 20px;
     }
 
-    @media (max-width: 860px) {
-      .main-grid,
-      .main-grid.has-order {
-        grid-template-columns: 1fr;
-      }
-      .order-card {
-        position: static;
-      }
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(181, 101, 125, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink-accent);
+      box-shadow: 0 14px 28px rgba(181, 101, 125, 0.18);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 15px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-pink);
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.02);
+    }
+
+    .product-cat {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--pink-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      border: 1px solid var(--border-pink);
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--wine-dark);
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-top: 4px;
+    }
+
+    .btn-order {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(181, 101, 125, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-order:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(181, 101, 125, 0.3);
+      opacity: 0.96;
     }
   </style>
 </head>
 <body>
-
-  <!-- شاشة البداية -->
-  <div id="splash-screen">
-    <div class="splash-logo">VIRELI</div>
-    <div class="splash-sub">حقيبة كلاسيكية يدوية</div>
+  <!-- خلفية كلمات VIRELI -->
+  <div class="vireli-bg" aria-hidden="true">
+    <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
+    <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
+    <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
   </div>
 
-  <div class="container">
-    <header class="hero-banner">
-      <h1>حقيبة كلاسيكية Crochet bags</h1>
-      <p>تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.</p>
+  <!-- شاشة البداية (تظهر لمدة 2.7 ثانية تقريباً مع كلمة VIRELI كبيرة) -->
+  <div id="splash-screen">
+    <div class="splash-brand-box">
+      <div class="splash-word-en">VIRELI</div>
+      <div class="splash-line"></div>
+      <div class="splash-sub" data-i18n="splashSub">أناقة تُصنع بحب</div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- أزرار اختيار اللغة للزبون -->
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" id="btn-lang-ar" onclick="setLanguage('ar')">العربية</button>
+      <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">English</button>
+    </div>
+
+    <header>
+      <div>
+        <h1 class="brand-title" data-i18n="brandTitle">حقيبة كلاسيكية Crochet bags</h1>
+        <p class="brand-sub" data-i18n="brandSub">
+          تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.
+        </p>
+      </div>
+      <div class="badge-pink" id="cart-count-badge">0 طلب</div>
     </header>
 
-    <main id="main-grid" class="main-grid">
-      <!-- قسم المنتجات المتاحة للطلب (زهري) -->
-      <section class="products-section">
-        <h2 class="section-title">المنتجات المتاحة للطلب</h2>
-        <div class="products-grid">
-          {% for product in products %}
-            <article class="product-card">
-              <div class="product-image-wrap">
-                {% if product.image %}
-                  <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                {% else %}
-                  <span style="color:#b5657d;font-weight:600;">VIRELI</span>
-                {% endif %}
-              </div>
-              <div class="product-body">
-                {% if product.category %}
-                  <span class="product-category">{{ product.category }}</span>
-                {% endif %}
-                <h3 class="product-name">{{ product.name }}</h3>
-                <div class="product-price">{{ product.price }}</div>
-                <button
-                  type="button"
-                  class="btn-add"
-                  onclick="addToCart('{{ product.id }}', '{{ product.name|escapejs }}', {{ product.price }})"
-                >
-                  اطلب الآن
-                </button>
-              </div>
-            </article>
-          {% empty %}
-            <p style="color:#7c5260;">لا توجد منتجات مضافة حالياً.</p>
-          {% endfor %}
-        </div>
-      </section>
+    <div class="store-layout">
+      <!-- قسم تفاصيل الطلب -->
+      <aside class="panel">
+        <h2 class="panel-title" data-i18n="orderDetailsTitle">تفاصيل الطلب</h2>
 
-      <!-- قسم تفاصيل الطلب (أسود - يظهر بعد الضغط على اطلب الآن) -->
-      <aside id="order-card" class="order-card">
-        <h2 class="section-title">تفاصيل الطلب</h2>
+        <form id="order-form" method="post" action="">
+          {% csrf_token %}
 
-        <div id="cart-items" class="cart-items"></div>
-
-        <form id="order-form">
-          <div class="form-group">
-            <label for="customer-name">الاسم</label>
-            <input type="text" id="customer-name" placeholder="أدخل اسمك الكامل" required />
+          <div class="cart-items" id="cart-items">
+            <p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="emptyCart">لم تختر منتجات بعد.</p>
           </div>
 
           <div class="form-group">
-            <label for="customer-phone">رقم الهاتف (لبنان 961+)</label>
-            <input type="tel" id="customer-phone" placeholder="مثال: 70123456" required />
+            <label for="customer-name" data-i18n="nameLabel">الاسم</label>
+            <input type="text" id="customer-name" name="customer_name" data-i18n-placeholder="namePlaceholder" placeholder="أدخل اسمك الكامل" required />
           </div>
 
           <div class="form-group">
-            <label for="customer-address">العنوان (اختياري - يتم الاتفاق عليه لاحقاً)</label>
-            <input type="text" id="customer-address" placeholder="يمكن إضافته لاحقاً بعد الاتفاق" />
+            <label for="customer-address" data-i18n="addressLabel">العنوان</label>
+            <input type="text" id="customer-address" name="customer_address" data-i18n-placeholder="addressPlaceholder" placeholder="المدينة / المنطقة / الشارع" required />
           </div>
 
-          <div class="total-row">
-            <span>المجموع:</span>
+          <div class="form-group">
+            <label for="customer-phone" data-i18n="phoneLabel">رقم الهاتف (لبنان +961)</label>
+            <input type="tel" id="customer-phone" name="customer_phone" placeholder="70175238" required />
+          </div>
+
+          <div class="total-box">
+            <span data-i18n="totalLabel">المجموع:</span>
             <span id="cart-total">0.00</span>
           </div>
 
-          <button type="submit" class="btn-wa">تأكيد وإرسال إلى واتساب</button>
-          <div id="status-msg" class="status-msg"></div>
+          <button type="submit" class="btn-wa" id="send-whatsapp-btn" data-i18n="sendWhatsappBtn">
+            تأكيد وإرسال إلى واتساب
+          </button>
+          <div class="status-msg" id="status-msg"></div>
         </form>
       </aside>
-    </main>
+
+      <!-- قائمة المنتجات القادمة من قاعدة بيانات Django -->
+      <main>
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="productsTitle">المنتجات المتاحة للطلب</h2>
+          <div class="products-grid" id="products-grid">
+            {% for product in products %}
+              <article class="product-card">
+                <div>
+                  {% if product.image %}
+                    <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}" />
+                  {% else %}
+                    <div class="product-img" style="display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-weight:700;">
+                      VIRELI
+                    </div>
+                  {% endif %}
+                  <div style="margin-top: 10px;">
+                    {% if product.category %}
+                      <span class="product-cat">{{ product.category }}</span>
+                    {% endif %}
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-price">{{ product.price }}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn-order add-to-cart-btn"
+                  data-id="{{ product.id }}"
+                  data-name="{{ product.name|escapejs }}"
+                  data-price="{{ product.price }}"
+                  data-i18n="orderNowBtn"
+                >
+                  اطلب الآن
+                </button>
+              </article>
+            {% empty %}
+              <p style="color: var(--text-muted);" data-i18n="emptyProducts">لا توجد منتجات مضافة حالياً.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </main>
+    </div>
   </div>
 
   <script>
-    // رقم واتساب الأساسي الموحّد (ضع رقم صاحب المتجر مع رمز الدولة بدون + أو فراغات)
-    const PRIMARY_RECEIVER_NUMBER = "96178958607";
-
-    // إخفاء شاشة البداية بعد 2.7 ثانية
-    window.addEventListener("load", () => {
-      setTimeout(() => {
+    // إخفاء شاشة البداية بعد 2.7 ثانية (يمكن تعديلها إلى 2500 أو 3000)
+    window.addEventListener("load", function () {
+      setTimeout(function () {
         const splash = document.getElementById("splash-screen");
-        if (splash) splash.classList.add("hidden");
+        if (splash) {
+          splash.classList.add("hide");
+        }
       }, 2700);
     });
 
-    const cart = [];
-    const mainGridEl = document.getElementById("main-grid");
-    const orderCardEl = document.getElementById("order-card");
+    // رقم الواتساب الأساسي الموحّد لكل الطلبات (يبقى مخفياً عن واجهة الزبون)
+    const PRIMARY_RECEIVER_NUMBER = "78958607";
+
+    const translations = {
+      ar: {
+        lang: "ar",
+        dir: "rtl",
+        pageTitle: "VIRELI | متجر الحقائب اليدوية",
+        splashSub: "أناقة تُصنع بحب",
+        brandTitle: "حقيبة كلاسيكية Crochet bags",
+        brandSub: "تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.",
+        orderDetailsTitle: "تفاصيل الطلب",
+        emptyCart: "لم تختر منتجات بعد.",
+        nameLabel: "الاسم",
+        namePlaceholder: "أدخل اسمك الكامل",
+        addressLabel: "العنوان",
+        addressPlaceholder: "المدينة / المنطقة / الشارع",
+        phoneLabel: "رقم الهاتف (لبنان +961)",
+        totalLabel: "المجموع:",
+        sendWhatsappBtn: "تأكيد وإرسال إلى واتساب",
+        productsTitle: "المنتجات المتاحة للطلب",
+        orderNowBtn: "اطلب الآن",
+        emptyProducts: "لا توجد منتجات مضافة حالياً.",
+        singleOrder: "1 طلب",
+        multiOrders: (n) => `${n} طلبات`,
+        addedMsg: (name) => `تمت إضافة "${name}" إلى الطلب.`,
+        selectProductMsg: "يرجى اختيار منتج واحد على الأقل قبل الإرسال.",
+        fillFieldsMsg: "يرجى تعبئة الاسم والعنوان ورقم الهاتف.",
+        openingWaMsg: "تم تجهيز الطلب على الرقم الأساسي وجارٍ فتح واتساب...",
+        waHeader: "طلب جديد - متجر VIRELI",
+        waName: "الاسم",
+        waAddress: "العنوان",
+        waPhone: "رقم الهاتف",
+        waProducts: "المنتجات",
+        waTotal: "المجموع"
+      },
+      en: {
+        lang: "en",
+        dir: "ltr",
+        pageTitle: "VIRELI | Handmade Bags Store",
+        splashSub: "Elegance crafted with love",
+        brandTitle: "Classic Crochet Bags",
+        brandSub: "Carefully curated pieces blending classic elegance with warm handmade crochet.",
+        orderDetailsTitle: "Order Details",
+        emptyCart: "No items selected yet.",
+        nameLabel: "Name",
+        namePlaceholder: "Enter your full name",
+        addressLabel: "Address",
+        addressPlaceholder: "City / Area / Street",
+        phoneLabel: "Phone Number (Lebanon +961)",
+        totalLabel: "Total:",
+        sendWhatsappBtn: "Confirm & Send via WhatsApp",
+        productsTitle: "Available Products",
+        orderNowBtn: "Order Now",
+        emptyProducts: "No products available yet.",
+        singleOrder: "1 order",
+        multiOrders: (n) => `${n} orders`,
+        addedMsg: (name) => `"${name}" added to your order.`,
+        selectProductMsg: "Please select at least one product before sending.",
+        fillFieldsMsg: "Please enter your name, address, and phone number.",
+        openingWaMsg: "Order prepared and opening WhatsApp...",
+        waHeader: "New Order - VIRELI Store",
+        waName: "Name",
+        waAddress: "Address",
+        waPhone: "Phone",
+        waProducts: "Products",
+        waTotal: "Total"
+      }
+    };
+
+    let currentLang = localStorage.getItem("vireli_lang") || "ar";
+    if (!translations[currentLang]) currentLang = "ar";
+
+    function t() {
+      return translations[currentLang];
+    }
+
+    let cart = [];
+
     const cartItemsEl = document.getElementById("cart-items");
     const cartTotalEl = document.getElementById("cart-total");
-    const orderFormEl = document.getElementById("order-form");
+    const cartCountBadgeEl = document.getElementById("cart-count-badge");
     const statusMsgEl = document.getElementById("status-msg");
+    const orderFormEl = document.getElementById("order-form");
 
-    function updateOrderVisibility() {
-      const hasItems = cart.length > 0;
-      orderCardEl.classList.toggle("visible", hasItems);
-      mainGridEl.classList.toggle("has-order", hasItems);
+    function applyStaticTranslations() {
+      const dict = t();
+      document.documentElement.setAttribute("lang", dict.lang);
+      document.documentElement.setAttribute("dir", dict.dir);
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (typeof dict[key] === "string") {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (typeof dict[key] === "string") {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+
+      const btnAr = document.getElementById("btn-lang-ar");
+      const btnEn = document.getElementById("btn-lang-en");
+      if (btnAr) btnAr.classList.toggle("active", currentLang === "ar");
+      if (btnEn) btnEn.classList.toggle("active", currentLang === "en");
     }
 
-    function addToCart(id, name, price) {
-      const existing = cart.find((item) => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id, name, price: Number(price), qty: 1 });
-      }
-      statusMsgEl.textContent = "";
+    window.setLanguage = function (lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      localStorage.setItem("vireli_lang", lang);
+      applyStaticTranslations();
       renderCart();
-      orderCardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    function renderCart() {
+      const dict = t();
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.qty * parseFloat(item.price || 0), 0);
+
+      cartCountBadgeEl.textContent = totalQty === 1 ? dict.singleOrder : dict.multiOrders(totalQty);
+      cartTotalEl.textContent = totalPrice.toFixed(2);
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">${dict.emptyCart}</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart
+        .map(
+          (item, index) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">${(parseFloat(item.price || 0) * item.qty).toFixed(2)}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
     }
 
-    function changeQty(id, delta) {
-      const index = cart.findIndex((item) => item.id === id);
-      if (index === -1) return;
+    window.changeQty = function (index, delta) {
+      if (!cart[index]) return;
       cart[index].qty += delta;
       if (cart[index].qty <= 0) {
         cart.splice(index, 1);
       }
       renderCart();
-    }
+    };
 
-    function renderCart() {
-      updateOrderVisibility();
+    document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const id = this.dataset.id;
+        const name = this.dataset.name;
+        const price = parseFloat(this.dataset.price || 0);
 
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = "";
-        cartTotalEl.textContent = "0.00";
-        return;
-      }
-
-      let total = 0;
-      cartItemsEl.innerHTML = cart
-        .map((item) => {
-          const itemTotal = item.price * item.qty;
-          total += itemTotal;
-          return `
-            <div class="cart-item">
-              <div class="cart-item-info">
-                <span class="cart-item-name">${item.name}</span>
-                <span class="cart-item-price">${item.price.toFixed(2)}</span>
-              </div>
-              <div class="cart-controls">
-                <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-                <span class="qty-val">${item.qty}</span>
-                <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      cartTotalEl.textContent = total.toFixed(2);
-    }
+        const existing = cart.find((i) => i.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id, name, price, qty: 1 });
+        }
+        renderCart();
+        statusMsgEl.textContent = t().addedMsg(name);
+      });
+    });
 
     function buildWhatsAppUrl(name, address, rawPhone) {
-      const cleanPhone = rawPhone.replace(/\D/g, "");
-      const formattedCustomerPhone = cleanPhone.startsWith("961")
-        ? `+${cleanPhone}`
-        : `+961${cleanPhone}`;
-
+      const dict = t();
+      const formattedCustomerPhone = rawPhone.startsWith("961") ? `+${rawPhone}` : `+961${rawPhone}`;
       const itemsLines = cart
-        .map((item) => `- ${item.name} (x${item.qty}) : ${(item.price * item.qty).toFixed(2)}`)
+        .map((i) => `- ${i.name} × ${i.qty} (${(i.price * i.qty).toFixed(2)})`)
         .join("\n");
-
       const totalPrice = cart
-        .reduce((sum, item) => sum + item.price * item.qty, 0)
+        .reduce((sum, i) => sum + i.qty * parseFloat(i.price || 0), 0)
         .toFixed(2);
 
-      const addressLine = address ? `العنوان: ${address}\n` : `العنوان: سيتم الاتفاق عليه لاحقاً\n`;
-
       const message =
-        `طلب جديد من متجر VIRELI\n` +
-        `الاسم: ${name}\n` +
-        `رقم الهاتف: ${formattedCustomerPhone}\n` +
-        addressLine +
-        `المنتجات:\n${itemsLines}\n` +
-        `المجموع: ${totalPrice}`;
+        `${dict.waHeader}\n` +
+        `${dict.waName}: ${name}\n` +
+        `${dict.waAddress}: ${address}\n` +
+        `${dict.waPhone}: ${formattedCustomerPhone}\n\n` +
+        `${dict.waProducts}:\n${itemsLines}\n\n` +
+        `${dict.waTotal}: ${totalPrice}`;
 
       const cleanReceiver = PRIMARY_RECEIVER_NUMBER.replace(/\D/g, "");
       return `https://wa.me/${cleanReceiver}?text=${encodeURIComponent(message)}`;
@@ -584,26 +802,27 @@
 
     orderFormEl.addEventListener("submit", function (event) {
       event.preventDefault();
+      const dict = t();
 
       const name = document.getElementById("customer-name").value.trim();
-      const rawPhone = document.getElementById("customer-phone").value.trim().replace(/\D/g, "");
       const address = document.getElementById("customer-address").value.trim();
+      const rawPhone = document.getElementById("customer-phone").value.trim().replace(/\D/g, "");
 
       if (cart.length === 0) {
-        statusMsgEl.textContent = "يرجى اختيار منتج واحد على الأقل قبل الإرسال.";
+        statusMsgEl.textContent = dict.selectProductMsg;
         return;
       }
-
-      if (!name || !rawPhone) {
-        statusMsgEl.textContent = "يرجى تعبئة الاسم ورقم الهاتف.";
+      if (!name || !address || !rawPhone) {
+        statusMsgEl.textContent = dict.fillFieldsMsg;
         return;
       }
 
       const waUrl = buildWhatsAppUrl(name, address, rawPhone);
-      statusMsgEl.textContent = "جاري فتح واتساب لإرسال الطلب...";
+      statusMsgEl.textContent = dict.openingWaMsg;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
 
+    applyStaticTranslations();
     renderCart();
   </script>
 </body>
