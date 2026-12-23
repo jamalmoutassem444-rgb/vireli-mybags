@@ -1,683 +1,1001 @@
-
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIRELI | Luxury Handmade Bags</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIRELI | متجر الحقائب اليدوية</title>
+  <style>
+    :root {
+      --bg-main: #fff7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #fce8ef;
+      --pink-light: #f4d6dc;
+      --pink-accent: #d98fa2;
+      --pink-deep: #b5657d;
+      --wine-dark: #5e2738;
+      --text-main: #3b1924;
+      --text-muted: #7c5260;
+      --border-pink: #f0c7d3;
+      --wa-green: #1fa855;
+      --wa-green-dark: #168542;
+      --shadow-soft: 0 12px 30px rgba(181, 101, 125, 0.14);
+    }
 
-<style>
-:root{
---bg:#fff0f5;
---pink:#f3c2d2;
---rose:#d77c9c;
---wine:#791d43;
---dark:#481326;
---gold:#d9ae70;
---text:#551a32;
---muted:#946477;
---border:#f1c4d3;
---green:#239d55;
---shadow:0 10px 30px rgba(112,25,63,.12);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:system-ui,"Segoe UI",Tahoma,sans-serif;
-background:linear-gradient(180deg,#fff4f8,#ffeaf1,#fff5f8);
-color:var(--text);min-height:100vh;overflow-x:hidden;
-}
-button,input{font-family:inherit}
-.vireli-bg{
-position:fixed;inset:0;z-index:0;pointer-events:none;
-opacity:.055;display:flex;flex-wrap:wrap;
-align-content:space-around;justify-content:space-around;
-gap:45px;transform:rotate(-15deg) scale(1.2);
-color:var(--wine);font-size:35px;font-weight:900;letter-spacing:5px;
-}
-#splash-screen{
-position:fixed;inset:0;z-index:99999;
-background:#481326;display:flex;align-items:center;
-justify-content:center;transition:opacity .7s ease,visibility .7s ease;
-}
-#splash-screen img{
-width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
-}
-#splash-screen.hide{opacity:0;visibility:hidden}
-.page-wrapper{position:relative;z-index:1;max-width:1450px;margin:auto;padding:14px}
-.hero{
-width:100%;height:360px;position:relative;overflow:hidden;
-border-radius:25px;margin-bottom:14px;
-box-shadow:0 15px 40px rgba(65,10,32,.25);
-border:2px solid rgba(255,255,255,.7);
-background:linear-gradient(120deg,#4c1028,#a22b58,#ed9bb7);
-}
-.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.navbar{
-background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
-border:1px solid var(--border);border-radius:16px;padding:10px 16px;
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;margin-bottom:15px;box-shadow:var(--shadow);
-}
-.nav-brand{font-weight:1000;font-size:21px;letter-spacing:3px;color:var(--wine)}
-.nav-actions{display:flex;align-items:center;gap:8px}
-.lang-btn{
-border:1px solid var(--border);background:white;color:var(--wine);
-border-radius:30px;padding:8px 13px;font-weight:800;cursor:pointer;
-}
-.lang-btn.active{background:var(--wine);color:white;border-color:var(--wine)}
-.cart-counter{
-background:linear-gradient(135deg,#f4d1dd,#fff);
-border:1px solid var(--border);padding:8px 14px;
-border-radius:30px;font-weight:900;color:var(--wine);
-}
-.intro{text-align:center;padding:17px 10px 22px}
-.intro h1{font-size:clamp(23px,4vw,35px);color:var(--wine);font-weight:1000;margin-bottom:7px}
-.intro p{color:var(--muted);font-weight:700;font-size:14px;line-height:1.8}
-.wallet-showcase{
-background:linear-gradient(110deg,#fff,#f6d1df,#fff0f5);
-border:1px solid var(--border);border-radius:23px;padding:14px 20px;
-margin-bottom:20px;display:flex;align-items:center;gap:20px;
-box-shadow:var(--shadow);overflow:hidden;
-}
-.wallet-visual{
-width:42%;min-height:125px;border-radius:18px;
-background:linear-gradient(135deg,#f4c4d5,#a73a65);
-display:flex;align-items:center;justify-content:center;
-flex-direction:column;color:white;text-align:center;
-font-size:23px;font-weight:1000;letter-spacing:1px;
-text-shadow:0 3px 8px #67172f66;
-box-shadow:inset 0 0 20px #ffffff44;
-}
-.wallet-info{flex:1}
-.wallet-tag{
-display:inline-block;background:#fff;border:1px solid var(--border);
-color:var(--rose);border-radius:30px;padding:5px 12px;
-font-size:12px;font-weight:900;margin-bottom:8px;
-}
-.wallet-title{font-size:22px;font-weight:1000;color:var(--wine)}
-.wallet-desc{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.8}
-.store-layout{
-display:grid;grid-template-columns:minmax(0,1fr) 310px;
-gap:16px;align-items:start;
-}
-.panel{
-background:rgba(255,255,255,.9);border:1px solid var(--border);
-border-radius:23px;padding:17px;box-shadow:var(--shadow);
-}
-.panel-title{
-font-size:20px;font-weight:1000;color:var(--wine);
-border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:15px;
-}
-.products-grid{
-display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
-}
-.product-card{
-background:linear-gradient(180deg,#fff,#fff4f8);
-border:1px solid var(--border);border-radius:17px;padding:9px;
-display:flex;flex-direction:column;justify-content:space-between;
-gap:9px;text-align:center;transition:.25s;
-box-shadow:0 5px 15px rgba(112,25,63,.07);
-}
-.product-card:hover{
-transform:translateY(-5px);
-box-shadow:0 12px 25px rgba(112,25,63,.16);
-border-color:var(--rose);
-}
-.product-img{
-width:100%;height:145px;object-fit:cover;
-border-radius:12px;background:#f9dce6;border:1px solid #f3c6d5;
-}
-.product-cat{
-display:inline-block;background:#fbe1ea;color:var(--wine);
-padding:4px 8px;border-radius:20px;font-size:11px;
-font-weight:800;margin:6px 0;
-}
-.product-name{font-size:14px;font-weight:900;color:var(--wine);line-height:1.6}
-.product-price{font-size:14px;font-weight:1000;color:#b34b73;margin-top:5px}
-.btn-order{
-width:100%;border:0;border-radius:11px;padding:9px 5px;
-background:linear-gradient(135deg,#b52d61,#7a153e);
-color:white;font-size:12px;font-weight:900;cursor:pointer;
-box-shadow:0 5px 12px #791d4333;transition:.2s;
-}
-.btn-order:hover{transform:translateY(-2px);background:linear-gradient(135deg,#d34d80,#891d49)}
-.cart-items{display:flex;flex-direction:column;gap:9px;max-height:220px;overflow:auto;margin-bottom:14px}
-.cart-item{
-background:#fff0f5;border:1px solid var(--border);border-radius:12px;
-padding:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;
-}
-.qty-controls{display:flex;align-items:center;gap:7px}
-.qty-btn{
-width:27px;height:27px;border:1px solid var(--border);
-border-radius:8px;background:white;color:var(--wine);font-weight:900;cursor:pointer;
-}
-.form-group{margin-bottom:12px}
-.label-row{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}
-label{font-size:13px;font-weight:900;color:var(--wine)}
-input{
-width:100%;border:1px solid var(--border);border-radius:11px;
-padding:11px;font-size:13px;background:#fff8fa;color:var(--text);outline:none;
-}
-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #d77c9c22}
-.btn-location{
-border:1px solid var(--border);background:#fce7ef;color:var(--wine);
-border-radius:20px;padding:5px 8px;font-size:11px;font-weight:900;
-cursor:pointer;white-space:nowrap;
-}
-.btn-location:disabled{opacity:.6;cursor:not-allowed}
-.total-box{
-display:flex;justify-content:space-between;align-items:center;
-padding:13px;background:linear-gradient(110deg,#f9dce6,#fff0f5);
-border:1px solid var(--border);border-radius:13px;
-font-weight:1000;color:var(--wine);margin:14px 0;
-}
-.btn-wa{
-width:100%;border:0;border-radius:12px;padding:13px 8px;
-background:linear-gradient(135deg,#29b866,#168543);
-color:white;font-size:14px;font-weight:1000;cursor:pointer;
-box-shadow:0 6px 15px #16854333;transition:.2s;
-}
-.btn-wa:hover{transform:translateY(-2px);filter:brightness(.95)}
-.status-msg{font-size:12px;color:var(--wine);margin-top:10px;min-height:20px;line-height:1.6}
-.feature-card{
-margin-top:15px;padding:12px;border-radius:18px;
-background:linear-gradient(135deg,#f9dce7,#fff);
-border:1px solid var(--border);text-align:center;
-}
-.feature-card strong{color:var(--wine);font-size:15px}
-.feature-card p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}
-footer{text-align:center;padding:25px 10px 15px;color:var(--muted);font-size:12px}
-footer strong{color:var(--wine);letter-spacing:3px;font-size:18px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-@media(max-width:950px){
-.store-layout{grid-template-columns:1fr}
-.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:600px){
-.page-wrapper{padding:9px}
-.hero{height:205px;border-radius:17px}
-.navbar{padding:9px}
-.nav-brand{font-size:16px}
-.lang-btn{padding:7px 9px;font-size:11px}
-.cart-counter{font-size:11px;padding:7px 9px}
-.intro h1{font-size:23px}
-.wallet-showcase{padding:10px;gap:10px}
-.wallet-visual{width:38%;min-height:100px;font-size:17px}
-.wallet-title{font-size:17px}
-.wallet-desc{font-size:11px}
-.panel{padding:12px}
-.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.product-img{height:125px}
-.product-name{font-size:12px}
-.product-price{font-size:13px}
-.btn-order{font-size:11px}
-}
-@media(min-width:1100px){
-.hero{height:400px}
-.product-img{height:165px}
-}
-</style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #fff6f9 0%, #fffafb 55%, #fdeef3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* خلفية كلمات VIRELI المتكررة بلمسة زهري خفيفة */
+    .vireli-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      background-image: repeating-linear-gradient(
+        -25deg,
+        transparent,
+        transparent 95px,
+        var(--pink-accent) 95px,
+        var(--pink-accent) 96px
+      );
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: space-around;
+      gap: 48px;
+      padding: 24px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      font-size: 1.55rem;
+      color: var(--pink-deep);
+      transform: rotate(-12deg) scale(1.15);
+    }
+
+    /* شاشة البداية (تظهر لمدة 2.7 ثانية تقريباً مع كلمة VIRELI كبيرة) */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #7d364d 0%, #4d1c2c 58%, #290d17 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-brand-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 32px 46px;
+      border-radius: 28px;
+      background: rgba(255, 248, 250, 0.08);
+      border: 1px solid rgba(244, 214, 220, 0.42);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
+      animation: splashEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-word-en {
+      font-size: clamp(3.2rem, 11vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: 10px;
+      color: var(--pink-light);
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 8px 28px rgba(244, 214, 220, 0.3);
+      animation: wordGlow 2.2s ease-in-out infinite alternate;
+    }
+
+    .splash-line {
+      width: 90px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--pink-light), var(--pink-accent), transparent);
+      animation: lineExpand 1.15s ease forwards;
+    }
+
+    .splash-sub {
+      font-size: 0.92rem;
+      color: var(--pink-light);
+      opacity: 0.9;
+      letter-spacing: 1px;
+    }
+
+    @keyframes splashEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes wordGlow {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes lineExpand {
+      0% {
+        width: 0;
+        opacity: 0;
+      }
+      100% {
+        width: 120px;
+        opacity: 1;
+      }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 18px 52px;
+      animation: pageFadeUp 0.65s ease;
+    }
+
+    @keyframes pageFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* شريط اختيار اللغة */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border-pink);
+      background: var(--bg-card);
+      color: var(--wine-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(181, 101, 125, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+      color: #ffffff;
+      border-color: var(--pink-deep);
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(125deg, var(--pink-light) 0%, var(--bg-soft) 58%, #ffffff 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 24px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--wine-dark);
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .badge-pink {
+      background-color: var(--bg-card);
+      color: var(--pink-deep);
+      border: 1px solid var(--border-pink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(181, 101, 125, 0.1);
+    }
+
+    /* بطاقة جزدان كروشيه مميز */
+    .wallet-showcase {
+      background: linear-gradient(125deg, #ffffff 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wallet-visual {
+      width: 96px;
+      height: 74px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink-light), var(--pink-accent));
+      border: 1px solid var(--border-pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--wine-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 16px rgba(181, 101, 125, 0.16);
+      flex-shrink: 0;
+    }
+
+    .wallet-info {
+      flex: 1 1 260px;
+    }
+
+    .wallet-tag {
+      display: inline-block;
+      background: var(--bg-card);
+      color: var(--pink-deep);
+      border: 1px solid var(--border-pink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .wallet-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--wine-dark);
+    }
+
+    .wallet-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* تخطيط الصفحة: تفاصيل الطلب + المنتجات */
+    .store-layout {
+      display: grid;
+      grid-template-columns: 365px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .store-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-pink);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--wine-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-pink);
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-card);
+      color: var(--wine-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--pink-light);
+      transform: scale(1.05);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      margin-bottom: 0;
+    }
+
+    .btn-location {
+      border: 1px solid var(--border-pink);
+      background: var(--bg-soft);
+      color: var(--wine-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-location:hover:not(:disabled) {
+      background: var(--pink-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-location:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--pink-accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 143, 162, 0.2);
+    }
+
+    .total-box {
+      background: linear-gradient(120deg, var(--bg-soft), var(--pink-light));
+      border: 1px solid var(--border-pink);
+      border-radius: 15px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--wine-dark);
+      margin: 14px 0;
+    }
+
+    .btn-wa {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 13px 16px;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(31, 168, 85, 0.22);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(22, 133, 66, 0.28);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--wine-dark);
+      min-height: 20px;
+    }
+
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(181, 101, 125, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink-accent);
+      box-shadow: 0 14px 28px rgba(181, 101, 125, 0.18);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 15px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-pink);
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.02);
+    }
+
+    .product-cat {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--pink-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      border: 1px solid var(--border-pink);
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--wine-dark);
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-top: 4px;
+    }
+
+    .btn-order {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(181, 101, 125, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-order:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(181, 101, 125, 0.3);
+      opacity: 0.96;
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="vireli-bg" aria-hidden="true">
-<span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
-<span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
-<span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
-</div>
-
-<div id="splash-screen">
-<img src="{% static 'store/splash.jpg' %}" alt="VIRELI">
-</div>
-
-<div class="page-wrapper">
-
-<section class="hero">
-<img src="{% static 'store/hero.jpg' %}" alt="VIRELI Luxury Handmade Bags">
-</section>
-
-<nav class="navbar">
-<div class="nav-brand">VIRELI</div>
-<div class="nav-actions">
-<div class="cart-counter" id="cart-count-badge">0 طلب</div>
-<button class="lang-btn active" id="btn-lang-ar" onclick="setLanguage('ar')" type="button">العربية</button>
-<button class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')" type="button">English</button>
-</div>
-</nav>
-
-<section class="intro">
-<h1 data-i18n="brandTitle">حقيبة كلاسيكية Crochet bags</h1>
-<p data-i18n="brandSub">تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.</p>
-</section>
-
-<section class="wallet-showcase">
-<div class="wallet-visual">
-<span>CROCHET</span>
-<span>WALLET</span>
-</div>
-<div class="wallet-info">
-<span class="wallet-tag" data-i18n="walletTag">كروشيه يدوي</span>
-<h2 class="wallet-title" data-i18n="walletTitle">جزدان كروشيه أنيق</h2>
-<p class="wallet-desc" data-i18n="walletDesc">تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.</p>
-</div>
-</section>
-
-<div class="store-layout">
-
-<main>
-<section class="panel">
-<h2 class="panel-title" data-i18n="productsTitle">المنتجات المتاحة للطلب</h2>
-
-<div class="products-grid" id="products-grid">
-
-{% for product in products %}
-<article class="product-card">
-<div>
-{% if product.image %}
-<img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}">
-{% else %}
-<div class="product-img" style="display:flex;align-items:center;justify-content:center;color:#a52e60;font-weight:900">VIRELI</div>
-{% endif %}
-
-<div>
-{% if product.category %}
-<span class="product-cat">{{ product.category }}</span>
-{% endif %}
-<h3 class="product-name">{{ product.name }}</h3>
-<div class="product-price">{{ product.price }}</div>
-</div>
-</div>
-
-<button type="button" class="btn-order add-to-cart-btn"
-data-id="{{ product.id }}"
-data-name="{{ product.name|escapejs }}"
-data-price="{{ product.price }}"
-data-i18n="orderNowBtn">اطلب الآن</button>
-</article>
-{% empty %}
-<p data-i18n="emptyProducts">لا توجد منتجات مضافة حالياً.</p>
-{% endfor %}
-
-</div>
-</section>
-</main>
-
-<aside>
-<section class="panel">
-<h2 class="panel-title" data-i18n="orderDetailsTitle">تفاصيل الطلب</h2>
-
-<form id="order-form" method="post" action="">
-{% csrf_token %}
-
-<div class="cart-items" id="cart-items">
-<p style="color:#946477;font-size:13px" data-i18n="emptyCart">لم تختر منتجات بعد.</p>
-</div>
-
-<div class="form-group">
-<div class="label-row">
-<label for="customer-name" data-i18n="nameLabel">الاسم</label>
-</div>
-<input type="text" id="customer-name" name="customer_name"
-placeholder="أدخل اسمك الكامل" data-i18n-placeholder="namePlaceholder" required>
-</div>
-
-<div class="form-group">
-<div class="label-row">
-<label for="customer-address" data-i18n="addressLabel">العنوان</label>
-<button type="button" class="btn-location" id="use-location-btn" data-i18n="useLocationBtn">📍 تحديد الموقع</button>
-</div>
-<input type="text" id="customer-address" name="customer_address"
-placeholder="المدينة / المنطقة / الشارع" data-i18n-placeholder="addressPlaceholder" required>
-</div>
-
-<div class="form-group">
-<div class="label-row">
-<label for="customer-phone" data-i18n="phoneLabel">رقم الهاتف (لبنان +961)</label>
-</div>
-<input type="tel" id="customer-phone" name="customer_phone" placeholder="70175238" required>
-</div>
-
-<div class="total-box">
-<span data-i18n="totalLabel">المجموع:</span>
-<span id="cart-total">0.00</span>
-</div>
-
-<button type="submit" class="btn-wa" data-i18n="sendWhatsappBtn">تأكيد وإرسال إلى واتساب</button>
-<div class="status-msg" id="status-msg"></div>
-</form>
-</section>
-
-<div class="feature-card">
-<strong data-i18n="featureTitle">VIRELI — أناقة تُصنع بحب</strong>
-<p data-i18n="featureDesc">كل قطعة تحمل لمسة من الإبداع والحرفية والتفاصيل الجميلة.</p>
-</div>
-</aside>
-</div>
-
-<footer>
-<strong>VIRELI</strong>
-<p data-i18n="footerText">صُنع بحب ♥</p>
-</footer>
-
-</div>
-
-<script>
-
-/* SPLASH */
-window.addEventListener("load",function(){
-setTimeout(function(){
-const splash=document.getElementById("splash-screen");
-if(splash)splash.classList.add("hide");
-},2700);
-});
-
-/* WHATSAPP RECEIVER */
-const PRIMARY_RECEIVER_NUMBER="96170000000";
-
-/* TRANSLATIONS */
-const translations={
-ar:{
-lang:"ar",dir:"rtl",
-pageTitle:"VIRELI | متجر الحقائب اليدوية",
-brandTitle:"حقيبة كلاسيكية Crochet bags",
-brandSub:"تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.",
-walletTag:"كروشيه يدوي",
-walletTitle:"جزدان كروشيه أنيق",
-walletDesc:"تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.",
-orderDetailsTitle:"تفاصيل الطلب",
-productsTitle:"المنتجات المتاحة للطلب",
-emptyCart:"لم تختر منتجات بعد.",
-emptyProducts:"لا توجد منتجات مضافة حالياً.",
-nameLabel:"الاسم",
-namePlaceholder:"أدخل اسمك الكامل",
-addressLabel:"العنوان",
-addressPlaceholder:"المدينة / المنطقة / الشارع أو اضغط تحديد الموقع",
-useLocationBtn:"📍 تحديد الموقع",
-locatingBtn:"جاري التحديد...",
-phoneLabel:"رقم الهاتف (لبنان +961)",
-totalLabel:"المجموع:",
-sendWhatsappBtn:"تأكيد وإرسال إلى واتساب",
-orderNowBtn:"اطلب الآن",
-singleOrder:"1 طلب",
-multiOrders:n=>`${n} طلبات`,
-addedMsg:name=>`تمت إضافة "${name}" إلى الطلب.`,
-locationSuccessMsg:"تم وضع رابط موقعك في حقل العنوان بنجاح.",
-locationDeniedMsg:"تعذر الوصول للموقع. تأكد من السماح باللوكيشن أو اكتب العنوان يدوياً.",
-locationUnsupportedMsg:"متصفحك لا يدعم تحديد الموقع، يرجى كتابة العنوان يدوياً.",
-selectProductMsg:"يرجى اختيار منتج واحد على الأقل قبل الإرسال.",
-fillFieldsMsg:"يرجى تعبئة الاسم والعنوان ورقم الهاتف.",
-openingWaMsg:"تم تجهيز الطلب وجارٍ فتح واتساب...",
-waHeader:"طلب جديد - متجر VIRELI",
-waName:"الاسم",
-waAddress:"العنوان / الموقع",
-waPhone:"رقم الهاتف",
-waProducts:"المنتجات",
-waTotal:"المجموع",
-featureTitle:"VIRELI — أناقة تُصنع بحب",
-featureDesc:"كل قطعة تحمل لمسة من الإبداع والحرفية والتفاصيل الجميلة.",
-footerText:"صُنع بحب ♥"
-},
-en:{
-lang:"en",dir:"ltr",
-pageTitle:"VIRELI | Handmade Bags Store",
-brandTitle:"Classic Crochet Bags",
-brandSub:"Carefully curated pieces blending classic elegance with warm handmade crochet.",
-walletTag:"Handmade Crochet",
-walletTitle:"Classic Crochet Wallet",
-walletDesc:"Soft design made to pair easily with everyday crochet bags.",
-orderDetailsTitle:"Order Details",
-productsTitle:"Available Products",
-emptyCart:"No items selected yet.",
-emptyProducts:"No products available yet.",
-nameLabel:"Name",
-namePlaceholder:"Enter your full name",
-addressLabel:"Address",
-addressPlaceholder:"City / Area / Street or tap Use Location",
-useLocationBtn:"📍 Use Location",
-locatingBtn:"Locating...",
-phoneLabel:"Phone Number (Lebanon +961)",
-totalLabel:"Total:",
-sendWhatsappBtn:"Confirm & Send via WhatsApp",
-orderNowBtn:"Order Now",
-singleOrder:"1 order",
-multiOrders:n=>`${n} orders`,
-addedMsg:name=>`"${name}" added to your order.`,
-locationSuccessMsg:"Your location link has been added to the address field.",
-locationDeniedMsg:"Could not access location. Please allow location permission or type your address.",
-locationUnsupportedMsg:"Location is not supported by your browser; please enter your address.",
-selectProductMsg:"Please select at least one product before sending.",
-fillFieldsMsg:"Please enter your name, address, and phone number.",
-openingWaMsg:"Order prepared and opening WhatsApp...",
-waHeader:"New Order - VIRELI Store",
-waName:"Name",
-waAddress:"Address / Location",
-waPhone:"Phone",
-waProducts:"Products",
-waTotal:"Total",
-featureTitle:"VIRELI — Elegance crafted with love",
-featureDesc:"Every piece carries creativity, craftsmanship and beautiful details.",
-footerText:"Handmade with love ♥"
-}
-};
-
-let currentLang=localStorage.getItem("vireli_lang")||"ar";
-if(!translations[currentLang])currentLang="ar";
-
-function t(){return translations[currentLang]}
-
-let cart=[];
-let isLocating=false;
-
-const cartItemsEl=document.getElementById("cart-items");
-const cartTotalEl=document.getElementById("cart-total");
-const cartCountBadgeEl=document.getElementById("cart-count-badge");
-const statusMsgEl=document.getElementById("status-msg");
-const orderFormEl=document.getElementById("order-form");
-const useLocationBtnEl=document.getElementById("use-location-btn");
-const addressInputEl=document.getElementById("customer-address");
-
-/* SAFE HTML */
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,function(char){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[char];
-});
-}
-
-/* LANGUAGE */
-function applyStaticTranslations(){
-const dict=t();
-document.documentElement.lang=dict.lang;
-document.documentElement.dir=dict.dir;
-document.title=dict.pageTitle;
-
-document.querySelectorAll("[data-i18n]").forEach(el=>{
-if(el===useLocationBtnEl&&isLocating){
-el.textContent=dict.locatingBtn;
-return;
-}
-const key=el.getAttribute("data-i18n");
-if(typeof dict[key]==="string")el.textContent=dict[key];
-});
-
-document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-const key=el.getAttribute("data-i18n-placeholder");
-if(dict[key])el.placeholder=dict[key];
-});
-
-document.getElementById("btn-lang-ar").classList.toggle("active",currentLang==="ar");
-document.getElementById("btn-lang-en").classList.toggle("active",currentLang==="en");
-}
-
-window.setLanguage=function(lang){
-if(!translations[lang])return;
-currentLang=lang;
-localStorage.setItem("vireli_lang",lang);
-applyStaticTranslations();
-renderCart();
-};
-
-/* LOCATION */
-useLocationBtnEl.addEventListener("click",function(){
-const dict=t();
-
-if(!navigator.geolocation){
-statusMsgEl.textContent=dict.locationUnsupportedMsg;
-return;
-}
-
-isLocating=true;
-useLocationBtnEl.disabled=true;
-useLocationBtnEl.textContent=dict.locatingBtn;
-statusMsgEl.textContent="";
-
-navigator.geolocation.getCurrentPosition(
-function(position){
-const lat=position.coords.latitude.toFixed(6);
-const lng=position.coords.longitude.toFixed(6);
-addressInputEl.value=`https://maps.google.com/?q=${lat},${lng}`;
-isLocating=false;
-useLocationBtnEl.disabled=false;
-useLocationBtnEl.textContent=t().useLocationBtn;
-statusMsgEl.textContent=t().locationSuccessMsg;
-},
-function(){
-isLocating=false;
-useLocationBtnEl.disabled=false;
-useLocationBtnEl.textContent=t().useLocationBtn;
-statusMsgEl.textContent=t().locationDeniedMsg;
-},
-{enableHighAccuracy:true,timeout:10000,maximumAge:60000}
-);
-});
-
-/* CART */
-function renderCart(){
-const dict=t();
-const totalQty=cart.reduce((sum,item)=>sum+item.qty,0);
-const totalPrice=cart.reduce((sum,item)=>sum+item.qty*parseFloat(item.price||0),0);
-
-cartCountBadgeEl.textContent=
-totalQty===1?dict.singleOrder:dict.multiOrders(totalQty);
-
-cartTotalEl.textContent=totalPrice.toFixed(2);
-
-if(cart.length===0){
-cartItemsEl.innerHTML=`<p style="color:#946477;font-size:13px">${dict.emptyCart}</p>`;
-return;
-}
-
-cartItemsEl.innerHTML=cart.map((item,index)=>`
-<div class="cart-item">
-<div>
-<strong>${escapeHTML(item.name)}</strong>
-<div style="font-size:12px;color:#946477">
-${(parseFloat(item.price||0)*item.qty).toFixed(2)}
-</div>
-</div>
-<div class="qty-controls">
-<button type="button" class="qty-btn" onclick="changeQty(${index},-1)">−</button>
-<strong>${item.qty}</strong>
-<button type="button" class="qty-btn" onclick="changeQty(${index},1)">+</button>
-</div>
-</div>
-`).join("");
-}
-
-window.changeQty=function(index,delta){
-if(!cart[index])return;
-cart[index].qty+=delta;
-if(cart[index].qty<=0)cart.splice(index,1);
-renderCart();
-};
-
-/* ADD PRODUCTS */
-document.querySelectorAll(".add-to-cart-btn").forEach(btn=>{
-btn.addEventListener("click",function(){
-const id=this.dataset.id;
-const name=this.dataset.name;
-const price=parseFloat(this.dataset.price||0);
-
-const existing=cart.find(item=>item.id===id);
-
-if(existing){
-existing.qty++;
-}else{
-cart.push({id,name,price,qty:1});
-}
-
-renderCart();
-statusMsgEl.textContent=t().addedMsg(name);
-});
-});
-
-/* WHATSAPP */
-function buildWhatsAppUrl(name,address,rawPhone){
-const dict=t();
-
-const formattedCustomerPhone=
-rawPhone.startsWith("961")?`+${rawPhone}`:`+961${rawPhone}`;
-
-const itemsLines=cart.map(item=>
-`- ${item.name} × ${item.qty} (${(item.price*item.qty).toFixed(2)})`
-).join("\n");
-
-const totalPrice=cart.reduce(
-(sum,item)=>sum+item.qty*parseFloat(item.price||0),0
-).toFixed(2);
-
-const message=
-`${dict.waHeader}\n`+
-`${dict.waName}: ${name}\n`+
-`${dict.waAddress}: ${address}\n`+
-`${dict.waPhone}: ${formattedCustomerPhone}\n\n`+
-`${dict.waProducts}:\n${itemsLines}\n\n`+
-`${dict.waTotal}: ${totalPrice}`;
-
-const cleanReceiver=PRIMARY_RECEIVER_NUMBER.replace(/\D/g,"");
-return `https://wa.me/${cleanReceiver}?text=${encodeURIComponent(message)}`;
-}
-
-/* SEND ORDER */
-orderFormEl.addEventListener("submit",function(event){
-event.preventDefault();
-
-const dict=t();
-const name=document.getElementById("customer-name").value.trim();
-const address=addressInputEl.value.trim();
-const rawPhone=document.getElementById("customer-phone").value.trim().replace(/\D/g,"");
-
-if(cart.length===0){
-statusMsgEl.textContent=dict.selectProductMsg;
-return;
-}
-
-if(!name||!address||!rawPhone){
-statusMsgEl.textContent=dict.fillFieldsMsg;
-return;
-}
-
-if(rawPhone.length<7||rawPhone.length>12){
-statusMsgEl.textContent=dict.fillFieldsMsg;
-return;
-}
-
-const waUrl=buildWhatsAppUrl(name,address,rawPhone);
-statusMsgEl.textContent=dict.openingWaMsg;
-window.open(waUrl,"_blank","noopener,noreferrer");
-});
-
-/* INITIALIZE */
-applyStaticTranslations();
-renderCart();
-
-</script>
+  <!-- خلفية كلمات VIRELI -->
+  <div class="vireli-bg" aria-hidden="true">
+    <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
+    <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
+    <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
+  </div>
+
+  <!-- شاشة البداية (تظهر لمدة 2.7 ثانية تقريباً مع كلمة VIRELI كبيرة) -->
+  <div id="splash-screen">
+    <div class="splash-brand-box">
+      <div class="splash-word-en">VIRELI</div>
+      <div class="splash-line"></div>
+      <div class="splash-sub" data-i18n="splashSub">أناقة تُصنع بحب</div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- أزرار اختيار اللغة للزبون -->
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" id="btn-lang-ar" onclick="setLanguage('ar')">العربية</button>
+      <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">English</button>
+    </div>
+
+    <header>
+      <div>
+        <h1 class="brand-title" data-i18n="brandTitle">حقيبة كلاسيكية Crochet bags</h1>
+        <p class="brand-sub" data-i18n="brandSub">
+          تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.
+        </p>
+      </div>
+      <div class="badge-pink" id="cart-count-badge">0 طلب</div>
+    </header>
+
+    <!-- جزدان كروشيه بجانب الواجهة -->
+    <section class="wallet-showcase" aria-label="Crochet Wallet">
+      <div class="wallet-visual">
+        <span>CROCHET</span>
+        <span>WALLET</span>
+      </div>
+      <div class="wallet-info">
+        <span class="wallet-tag" data-i18n="walletTag">كروشيه يدوي</span>
+        <h2 class="wallet-title" data-i18n="walletTitle">جزدان كروشيه أنيق</h2>
+        <p class="wallet-desc" data-i18n="walletDesc">
+          تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.
+        </p>
+      </div>
+    </section>
+
+    <div class="store-layout">
+      <!-- قسم تفاصيل الطلب -->
+      <aside class="panel">
+        <h2 class="panel-title" data-i18n="orderDetailsTitle">تفاصيل الطلب</h2>
+
+        <form id="order-form" method="post" action="">
+          {% csrf_token %}
+
+          <div class="cart-items" id="cart-items">
+            <p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="emptyCart">لم تختر منتجات بعد.</p>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="customer-name" data-i18n="nameLabel">الاسم</label>
+            </div>
+            <input type="text" id="customer-name" name="customer_name" data-i18n-placeholder="namePlaceholder" placeholder="أدخل اسمك الكامل" required />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="customer-address" data-i18n="addressLabel">العنوان</label>
+              <button type="button" class="btn-location" id="use-location-btn" data-i18n="useLocationBtn">
+                📍 تحديد الموقع
+              </button>
+            </div>
+            <input type="text" id="customer-address" name="customer_address" data-i18n-placeholder="addressPlaceholder" placeholder="المدينة / المنطقة / الشارع أو اضغط تحديد الموقع" required />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="customer-phone" data-i18n="phoneLabel">رقم الهاتف (لبنان +961)</label>
+            </div>
+            <input type="tel" id="customer-phone" name="customer_phone" placeholder="70175238" required />
+          </div>
+
+          <div class="total-box">
+            <span data-i18n="totalLabel">المجموع:</span>
+            <span id="cart-total">0.00</span>
+          </div>
+
+          <button type="submit" class="btn-wa" id="send-whatsapp-btn" data-i18n="sendWhatsappBtn">
+            تأكيد وإرسال إلى واتساب
+          </button>
+          <div class="status-msg" id="status-msg"></div>
+        </form>
+      </aside>
+
+      <!-- قائمة المنتجات القادمة من قاعدة بيانات Django -->
+      <main>
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="productsTitle">المنتجات المتاحة للطلب</h2>
+          <div class="products-grid" id="products-grid">
+            {% for product in products %}
+              <article class="product-card">
+                <div>
+                  {% if product.image %}
+                    <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}" />
+                  {% else %}
+                    <div class="product-img" style="display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-weight:700;">
+                      VIRELI
+                    </div>
+                  {% endif %}
+                  <div style="margin-top: 10px;">
+                    {% if product.category %}
+                      <span class="product-cat">{{ product.category }}</span>
+                    {% endif %}
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-price">{{ product.price }}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn-order add-to-cart-btn"
+                  data-id="{{ product.id }}"
+                  data-name="{{ product.name|escapejs }}"
+                  data-price="{{ product.price }}"
+                  data-i18n="orderNowBtn"
+                >
+                  اطلب الآن
+                </button>
+              </article>
+            {% empty %}
+              <p style="color: var(--text-muted);" data-i18n="emptyProducts">لا توجد منتجات مضافة حالياً.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // إخفاء شاشة البداية بعد 2.7 ثانية (يمكن تعديلها إلى 2500 أو 3000)
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        const splash = document.getElementById("splash-screen");
+        if (splash) {
+          splash.classList.add("hide");
+        }
+      }, 2700);
+    });
+
+    // رقم الواتساب الأساسي الموحّد لكل الطلبات (يبقى مخفياً عن واجهة الزبون)
+    const PRIMARY_RECEIVER_NUMBER = "96170000000";
+
+    const translations = {
+      ar: {
+        lang: "ar",
+        dir: "rtl",
+        pageTitle: "VIRELI | متجر الحقائب اليدوية",
+        splashSub: "أناقة تُصنع بحب",
+        brandTitle: "حقيبة كلاسيكية Crochet bags",
+        brandSub: "تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.",
+        walletTag: "كروشيه يدوي",
+        walletTitle: "جزدان كروشيه أنيق",
+        walletDesc: "تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.",
+        orderDetailsTitle: "تفاصيل الطلب",
+        emptyCart: "لم تختر منتجات بعد.",
+        nameLabel: "الاسم",
+        namePlaceholder: "أدخل اسمك الكامل",
+        addressLabel: "العنوان",
+        useLocationBtn: "📍 تحديد الموقع",
+        locatingBtn: "جاري التحديد...",
+        addressPlaceholder: "المدينة / المنطقة / الشارع أو اضغط تحديد الموقع",
+        phoneLabel: "رقم الهاتف (لبنان +961)",
+        totalLabel: "المجموع:",
+        sendWhatsappBtn: "تأكيد وإرسال إلى واتساب",
+        productsTitle: "المنتجات المتاحة للطلب",
+        orderNowBtn: "اطلب الآن",
+        emptyProducts: "لا توجد منتجات مضافة حالياً.",
+        singleOrder: "1 طلب",
+        multiOrders: (n) => `${n} طلبات`,
+        addedMsg: (name) => `تمت إضافة "${name}" إلى الطلب.`,
+        locationSuccessMsg: "تم وضع رابط موقعك في حقل العنوان بنجاح.",
+        locationDeniedMsg: "تعذر الوصول للموقع. تأكد من السماح باللوكيشن أو اكتب العنوان يدوياً.",
+        locationUnsupportedMsg: "متصفحك لا يدعم تحديد الموقع، يرجى كتابة العنوان يدوياً.",
+        selectProductMsg: "يرجى اختيار منتج واحد على الأقل قبل الإرسال.",
+        fillFieldsMsg: "يرجى تعبئة الاسم والعنوان ورقم الهاتف.",
+        openingWaMsg: "تم تجهيز الطلب على الرقم الأساسي وجارٍ فتح واتساب...",
+        waHeader: "طلب جديد - متجر VIRELI",
+        waName: "الاسم",
+        waAddress: "العنوان / الموقع",
+        waPhone: "رقم الهاتف",
+        waProducts: "المنتجات",
+        waTotal: "المجموع"
+      },
+      en: {
+        lang: "en",
+        dir: "ltr",
+        pageTitle: "VIRELI | Handmade Bags Store",
+        splashSub: "Elegance crafted with love",
+        brandTitle: "Classic Crochet Bags",
+        brandSub: "Carefully curated pieces blending classic elegance with warm handmade crochet.",
+        walletTag: "Handmade Crochet",
+        walletTitle: "Classic Crochet Wallet",
+        walletDesc: "Soft design made to pair easily with everyday crochet bags.",
+        orderDetailsTitle: "Order Details",
+        emptyCart: "No items selected yet.",
+        nameLabel: "Name",
+        namePlaceholder: "Enter your full name",
+        addressLabel: "Address",
+        useLocationBtn: "📍 Use Location",
+        locatingBtn: "Locating...",
+        addressPlaceholder: "City / Area / Street or tap Use Location",
+        phoneLabel: "Phone Number (Lebanon +961)",
+        totalLabel: "Total:",
+        sendWhatsappBtn: "Confirm & Send via WhatsApp",
+        productsTitle: "Available Products",
+        orderNowBtn: "Order Now",
+        emptyProducts: "No products available yet.",
+        singleOrder: "1 order",
+        multiOrders: (n) => `${n} orders`,
+        addedMsg: (name) => `"${name}" added to your order.`,
+        locationSuccessMsg: "Your location link has been added to the address field.",
+        locationDeniedMsg: "Could not access location. Please allow location permission or type your address.",
+        locationUnsupportedMsg: "Location is not supported by your browser; please enter your address.",
+        selectProductMsg: "Please select at least one product before sending.",
+        fillFieldsMsg: "Please enter your name, address, and phone number.",
+        openingWaMsg: "Order prepared and opening WhatsApp...",
+        waHeader: "New Order - VIRELI Store",
+        waName: "Name",
+        waAddress: "Address / Location",
+        waPhone: "Phone",
+        waProducts: "Products",
+        waTotal: "Total"
+      }
+    };
+
+    let currentLang = localStorage.getItem("vireli_lang") || "ar";
+    if (!translations[currentLang]) currentLang = "ar";
+
+    function t() {
+      return translations[currentLang];
+    }
+
+    let cart = [];
+    let isLocating = false;
+
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalEl = document.getElementById("cart-total");
+    const cartCountBadgeEl = document.getElementById("cart-count-badge");
+    const statusMsgEl = document.getElementById("status-msg");
+    const orderFormEl = document.getElementById("order-form");
+    const useLocationBtnEl = document.getElementById("use-location-btn");
+    const addressInputEl = document.getElementById("customer-address");
+
+    function applyStaticTranslations() {
+      const dict = t();
+      document.documentElement.setAttribute("lang", dict.lang);
+      document.documentElement.setAttribute("dir", dict.dir);
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (el === useLocationBtnEl && isLocating) {
+          el.textContent = dict.locatingBtn;
+          return;
+        }
+        const key = el.getAttribute("data-i18n");
+        if (typeof dict[key] === "string") {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (typeof dict[key] === "string") {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+
+      const btnAr = document.getElementById("btn-lang-ar");
+      const btnEn = document.getElementById("btn-lang-en");
+      if (btnAr) btnAr.classList.toggle("active", currentLang === "ar");
+      if (btnEn) btnEn.classList.toggle("active", currentLang === "en");
+    }
+
+    window.setLanguage = function (lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      localStorage.setItem("vireli_lang", lang);
+      applyStaticTranslations();
+      renderCart();
+    };
+
+    if (useLocationBtnEl) {
+      useLocationBtnEl.addEventListener("click", function () {
+        const dict = t();
+        if (!navigator.geolocation) {
+          statusMsgEl.textContent = dict.locationUnsupportedMsg;
+          return;
+        }
+
+        isLocating = true;
+        useLocationBtnEl.disabled = true;
+        useLocationBtnEl.textContent = dict.locatingBtn;
+        statusMsgEl.textContent = "";
+
+        navigator.geolocation.getCurrentPosition(
+          function (position) {
+            const lat = position.coords.latitude.toFixed(6);
+            const lng = position.coords.longitude.toFixed(6);
+            addressInputEl.value = `https://maps.google.com/?q=${lat},${lng}`;
+            isLocating = false;
+            useLocationBtnEl.disabled = false;
+            useLocationBtnEl.textContent = t().useLocationBtn;
+            statusMsgEl.textContent = t().locationSuccessMsg;
+          },
+          function () {
+            isLocating = false;
+            useLocationBtnEl.disabled = false;
+            useLocationBtnEl.textContent = t().useLocationBtn;
+            statusMsgEl.textContent = t().locationDeniedMsg;
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      });
+    }
+
+    function renderCart() {
+      const dict = t();
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.qty * parseFloat(item.price || 0), 0);
+
+      cartCountBadgeEl.textContent = totalQty === 1 ? dict.singleOrder : dict.multiOrders(totalQty);
+      cartTotalEl.textContent = totalPrice.toFixed(2);
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">${dict.emptyCart}</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart
+        .map(
+          (item, index) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">${(parseFloat(item.price || 0) * item.qty).toFixed(2)}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.changeQty = function (index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const id = this.dataset.id;
+        const name = this.dataset.name;
+        const price = parseFloat(this.dataset.price || 0);
+
+        const existing = cart.find((i) => i.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id, name, price, qty: 1 });
+        }
+        renderCart();
+        statusMsgEl.textContent = t().addedMsg(name);
+      });
+    });
+
+    function buildWhatsAppUrl(name, address, rawPhone) {
+      const dict = t();
+      const formattedCustomerPhone = rawPhone.startsWith("961") ? `+${rawPhone}` : `+961${rawPhone}`;
+      const itemsLines = cart
+        .map((i) => `- ${i.name} × ${i.qty} (${(i.price * i.qty).toFixed(2)})`)
+        .join("\n");
+      const totalPrice = cart
+        .reduce((sum, i) => sum + i.qty * parseFloat(i.price || 0), 0)
+        .toFixed(2);
+
+      const message =
+        `${dict.waHeader}\n` +
+        `${dict.waName}: ${name}\n` +
+        `${dict.waAddress}: ${address}\n` +
+        `${dict.waPhone}: ${formattedCustomerPhone}\n\n` +
+        `${dict.waProducts}:\n${itemsLines}\n\n` +
+        `${dict.waTotal}: ${totalPrice}`;
+
+      const cleanReceiver = PRIMARY_RECEIVER_NUMBER.replace(/\D/g, "");
+      return `https://wa.me/${cleanReceiver}?text=${encodeURIComponent(message)}`;
+    }
+
+    orderFormEl.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const dict = t();
+
+      const name = document.getElementById("customer-name").value.trim();
+      const address = addressInputEl.value.trim();
+      const rawPhone = document.getElementById("customer-phone").value.trim().replace(/\D/g, "");
+
+      if (cart.length === 0) {
+        statusMsgEl.textContent = dict.selectProductMsg;
+        return;
+      }
+      if (!name || !address || !rawPhone) {
+        statusMsgEl.textContent = dict.fillFieldsMsg;
+        return;
+      }
+
+      const waUrl = buildWhatsAppUrl(name, address, rawPhone);
+      statusMsgEl.textContent = dict.openingWaMsg;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    applyStaticTranslations();
+    renderCart();
+  </script>
 </body>
 </html>
