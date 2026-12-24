@@ -399,29 +399,6 @@
       margin-bottom: 0;
     }
 
-    .btn-location {
-      border: 1px solid var(--border-pink);
-      background: var(--bg-soft);
-      color: var(--wine-dark);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-location:hover:not(:disabled) {
-      background: var(--pink-light);
-      transform: translateY(-1px);
-    }
-
-    .btn-location:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
     input {
       width: 100%;
       padding: 11px 13px;
@@ -636,18 +613,15 @@
           <div class="form-group">
             <div class="label-row">
               <label for="customer-address" data-i18n="addressLabel">العنوان</label>
-              <button type="button" class="btn-location" id="use-location-btn" data-i18n="useLocationBtn">
-                📍 تحديد الموقع
-              </button>
             </div>
-            <input type="text" id="customer-address" name="customer_address" data-i18n-placeholder="addressPlaceholder" placeholder="المدينة / المنطقة / الشارع أو اضغط تحديد الموقع" required />
+            <input type="text" id="customer-address" name="customer_address" data-i18n-placeholder="addressPlaceholder" placeholder="المدينة / المنطقة / الشارع" required />
           </div>
 
           <div class="form-group">
             <div class="label-row">
               <label for="customer-phone" data-i18n="phoneLabel">رقم الهاتف (لبنان +961)</label>
             </div>
-            <input type="tel" id="customer-phone" name="customer_phone" placeholder="70175238" required />
+            <input type="tel" id="customer-phone" name="customer_phone" data-i18n-placeholder="phonePlaceholder" placeholder="أدخل رقم الهاتف" required />
           </div>
 
           <div class="total-box">
@@ -706,7 +680,7 @@
   </div>
 
   <script>
-    // إخفاء شاشة البداية بعد 2.7 ثانية (يمكن تعديلها إلى 2500 أو 3000)
+    // إخفاء شاشة البداية بعد 2.7 ثانية
     window.addEventListener("load", function () {
       setTimeout(function () {
         const splash = document.getElementById("splash-screen");
@@ -735,10 +709,9 @@
         nameLabel: "الاسم",
         namePlaceholder: "أدخل اسمك الكامل",
         addressLabel: "العنوان",
-        useLocationBtn: "📍 تحديد الموقع",
-        locatingBtn: "جاري التحديد...",
-        addressPlaceholder: "المدينة / المنطقة / الشارع أو اضغط تحديد الموقع",
+        addressPlaceholder: "المدينة / المنطقة / الشارع",
         phoneLabel: "رقم الهاتف (لبنان +961)",
+        phonePlaceholder: "أدخل رقم الهاتف",
         totalLabel: "المجموع:",
         sendWhatsappBtn: "تأكيد وإرسال إلى واتساب",
         productsTitle: "المنتجات المتاحة للطلب",
@@ -747,15 +720,12 @@
         singleOrder: "1 طلب",
         multiOrders: (n) => `${n} طلبات`,
         addedMsg: (name) => `تمت إضافة "${name}" إلى الطلب.`,
-        locationSuccessMsg: "تم وضع رابط موقعك في حقل العنوان بنجاح.",
-        locationDeniedMsg: "تعذر الوصول للموقع. تأكد من السماح باللوكيشن أو اكتب العنوان يدوياً.",
-        locationUnsupportedMsg: "متصفحك لا يدعم تحديد الموقع، يرجى كتابة العنوان يدوياً.",
         selectProductMsg: "يرجى اختيار منتج واحد على الأقل قبل الإرسال.",
         fillFieldsMsg: "يرجى تعبئة الاسم والعنوان ورقم الهاتف.",
         openingWaMsg: "تم تجهيز الطلب على الرقم الأساسي وجارٍ فتح واتساب...",
         waHeader: "طلب جديد - متجر VIRELI",
         waName: "الاسم",
-        waAddress: "العنوان / الموقع",
+        waAddress: "العنوان",
         waPhone: "رقم الهاتف",
         waProducts: "المنتجات",
         waTotal: "المجموع"
@@ -775,10 +745,9 @@
         nameLabel: "Name",
         namePlaceholder: "Enter your full name",
         addressLabel: "Address",
-        useLocationBtn: "📍 Use Location",
-        locatingBtn: "Locating...",
-        addressPlaceholder: "City / Area / Street or tap Use Location",
+        addressPlaceholder: "City / Area / Street",
         phoneLabel: "Phone Number (Lebanon +961)",
+        phonePlaceholder: "Enter your phone number",
         totalLabel: "Total:",
         sendWhatsappBtn: "Confirm & Send via WhatsApp",
         productsTitle: "Available Products",
@@ -787,15 +756,12 @@
         singleOrder: "1 order",
         multiOrders: (n) => `${n} orders`,
         addedMsg: (name) => `"${name}" added to your order.`,
-        locationSuccessMsg: "Your location link has been added to the address field.",
-        locationDeniedMsg: "Could not access location. Please allow location permission or type your address.",
-        locationUnsupportedMsg: "Location is not supported by your browser; please enter your address.",
         selectProductMsg: "Please select at least one product before sending.",
         fillFieldsMsg: "Please enter your name, address, and phone number.",
         openingWaMsg: "Order prepared and opening WhatsApp...",
         waHeader: "New Order - VIRELI Store",
         waName: "Name",
-        waAddress: "Address / Location",
+        waAddress: "Address",
         waPhone: "Phone",
         waProducts: "Products",
         waTotal: "Total"
@@ -810,14 +776,12 @@
     }
 
     let cart = [];
-    let isLocating = false;
 
     const cartItemsEl = document.getElementById("cart-items");
     const cartTotalEl = document.getElementById("cart-total");
     const cartCountBadgeEl = document.getElementById("cart-count-badge");
     const statusMsgEl = document.getElementById("status-msg");
     const orderFormEl = document.getElementById("order-form");
-    const useLocationBtnEl = document.getElementById("use-location-btn");
     const addressInputEl = document.getElementById("customer-address");
 
     function applyStaticTranslations() {
@@ -827,10 +791,6 @@
       document.title = dict.pageTitle;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        if (el === useLocationBtnEl && isLocating) {
-          el.textContent = dict.locatingBtn;
-          return;
-        }
         const key = el.getAttribute("data-i18n");
         if (typeof dict[key] === "string") {
           el.textContent = dict[key];
@@ -857,40 +817,6 @@
       applyStaticTranslations();
       renderCart();
     };
-
-    if (useLocationBtnEl) {
-      useLocationBtnEl.addEventListener("click", function () {
-        const dict = t();
-        if (!navigator.geolocation) {
-          statusMsgEl.textContent = dict.locationUnsupportedMsg;
-          return;
-        }
-
-        isLocating = true;
-        useLocationBtnEl.disabled = true;
-        useLocationBtnEl.textContent = dict.locatingBtn;
-        statusMsgEl.textContent = "";
-
-        navigator.geolocation.getCurrentPosition(
-          function (position) {
-            const lat = position.coords.latitude.toFixed(6);
-            const lng = position.coords.longitude.toFixed(6);
-            addressInputEl.value = `https://maps.google.com/?q=${lat},${lng}`;
-            isLocating = false;
-            useLocationBtnEl.disabled = false;
-            useLocationBtnEl.textContent = t().useLocationBtn;
-            statusMsgEl.textContent = t().locationSuccessMsg;
-          },
-          function () {
-            isLocating = false;
-            useLocationBtnEl.disabled = false;
-            useLocationBtnEl.textContent = t().useLocationBtn;
-            statusMsgEl.textContent = t().locationDeniedMsg;
-          },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-        );
-      });
-    }
 
     function renderCart() {
       const dict = t();
