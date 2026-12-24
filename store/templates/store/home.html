@@ -218,7 +218,7 @@
       border: 1px solid var(--border-pink);
       border-radius: 24px;
       padding: 24px 28px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-wrap: wrap;
@@ -249,83 +249,6 @@
       font-weight: 800;
       font-size: 0.9rem;
       box-shadow: 0 4px 14px rgba(181, 101, 125, 0.1);
-    }
-
-    /* بطاقة جزدان كروشيه مميز مع تقليب الصور وطلب مباشر كوحدة واحدة */
-    .wallet-showcase {
-      background: linear-gradient(125deg, #ffffff 0%, var(--bg-soft) 100%);
-      border: 1px solid var(--border-pink);
-      border-radius: 22px;
-      padding: 18px 22px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .wallet-gallery {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .wallet-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .wallet-img {
-      width: 112px;
-      height: 86px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--border-pink);
-      background: var(--bg-soft);
-    }
-
-    .wallet-info {
-      flex: 1 1 240px;
-    }
-
-    .wallet-tag {
-      display: inline-block;
-      background: var(--bg-card);
-      color: var(--pink-deep);
-      border: 1px solid var(--border-pink);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .wallet-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--wine-dark);
-    }
-
-    .wallet-price {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--pink-deep);
-      margin-top: 4px;
-    }
-
-    .wallet-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .wallet-action {
-      min-width: 135px;
     }
 
     /* تخطيط الصفحة: تفاصيل الطلب + المنتجات */
@@ -515,10 +438,25 @@
       background: var(--bg-soft);
       border: 1px solid var(--border-pink);
       transition: transform 0.25s ease;
+      cursor: pointer;
     }
 
     .product-card:hover .product-img {
       transform: scale(1.02);
+    }
+
+    .card-slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .card-slide-counter {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
     }
 
     .thumbs-row {
@@ -580,6 +518,56 @@
       box-shadow: 0 8px 20px rgba(181, 101, 125, 0.3);
       opacity: 0.96;
     }
+
+    /* نافذة فتح الصورة كاملة عند الضغط عليها */
+    #vireli-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 13, 23, 0.85);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .vireli-lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      text-align: center;
+    }
+
+    .vireli-lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-card);
+      color: var(--wine-dark);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #vireli-lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 2px solid var(--pink-light);
+      display: block;
+      margin: 0 auto;
+    }
+
+    #vireli-lightbox-caption {
+      margin-top: 8px;
+      color: var(--pink-light);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
@@ -620,38 +608,6 @@
       </div>
       <div class="badge-pink" id="cart-count-badge">0 طلب</div>
     </header>
-
-    <!-- بطاقة جزدان كروشيه: تقليب عدة صور لنفس القطعة وطلبها كوحدة واحدة -->
-    <section class="wallet-showcase" aria-label="Crochet Wallet">
-      <div class="wallet-gallery">
-        <div class="wallet-slider-row">
-          <button type="button" class="qty-btn" onclick="prevWalletSlide()" aria-label="Previous photo">◀</button>
-          <img
-            id="wallet-slide-img"
-            class="wallet-img"
-            src="{% static 'images/wallet-1.jpg' %}"
-            alt="جزدان كروشيه أنيق"
-          />
-          <button type="button" class="qty-btn" onclick="nextWalletSlide()" aria-label="Next photo">▶</button>
-        </div>
-        <span id="wallet-slide-indicator" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">1 / 2</span>
-      </div>
-
-      <div class="wallet-info">
-        <span class="wallet-tag" data-i18n="walletTag">كروشيه يدوي</span>
-        <h2 class="wallet-title" data-i18n="walletTitle">جزدان كروشيه أنيق</h2>
-        <div class="wallet-price">15.00</div>
-        <p class="wallet-desc" data-i18n="walletDesc">
-          تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.
-        </p>
-      </div>
-
-      <div class="wallet-action">
-        <button type="button" class="btn-order" onclick="addWalletToCart()" data-i18n="orderNowBtn">
-          اطلب الآن
-        </button>
-      </div>
-    </section>
 
     <div class="store-layout">
       <!-- قسم تفاصيل الطلب -->
@@ -704,38 +660,52 @@
           <h2 class="panel-title" data-i18n="productsTitle">المنتجات المتاحة للطلب</h2>
           <div class="products-grid" id="products-grid">
             {% for product in products %}
-              <article class="product-card">
+              <article class="product-card" data-product-card>
                 <div>
                   {% if product.image %}
-                    <img class="product-img main-product-img" src="{{ product.image.url }}" alt="{{ product.name }}" />
+                    <img
+                      class="product-img main-product-img"
+                      src="{{ product.image.url }}"
+                      alt="{{ product.name }}"
+                      onclick="openPhotoModal(this.src, '{{ product.name|escapejs }}')"
+                    />
                   {% else %}
-                    <div class="product-img main-product-img" style="display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-weight:700;">
+                    <div
+                      class="product-img main-product-img"
+                      style="display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-weight:700;"
+                    >
                       VIRELI
                     </div>
                   {% endif %}
 
-                  {% if product.images.all %}
-                    <div class="thumbs-row">
-                      {% if product.image %}
+                  <div class="card-slide-controls" data-slide-controls style="display:none;">
+                    <button type="button" class="qty-btn" onclick="stepProductCardSlide(this, -1)" aria-label="Previous">◀</button>
+                    <span class="card-slide-counter" data-slide-counter>1 / 1</span>
+                    <button type="button" class="qty-btn" onclick="stepProductCardSlide(this, 1)" aria-label="Next">▶</button>
+                  </div>
+
+                  <div class="thumbs-row" data-thumbs-row>
+                    {% if product.image %}
+                      <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        class="thumb-img"
+                        data-gallery-photo
+                        onclick="selectProductCardPhoto(this, '{{ product.image.url|escapejs }}')"
+                      />
+                    {% endif %}
+                    {% for extra in product.images.all %}
+                      {% if extra.image %}
                         <img
-                          src="{{ product.image.url }}"
+                          src="{{ extra.image.url }}"
                           alt="{{ product.name }}"
                           class="thumb-img"
-                          onclick="switchProductImage(this, '{{ product.image.url|escapejs }}')"
+                          data-gallery-photo
+                          onclick="selectProductCardPhoto(this, '{{ extra.image.url|escapejs }}')"
                         />
                       {% endif %}
-                      {% for extra in product.images.all %}
-                        {% if extra.image %}
-                          <img
-                            src="{{ extra.image.url }}"
-                            alt="{{ product.name }}"
-                            class="thumb-img"
-                            onclick="switchProductImage(this, '{{ extra.image.url|escapejs }}')"
-                          />
-                        {% endif %}
-                      {% endfor %}
-                    </div>
-                  {% endif %}
+                    {% endfor %}
+                  </div>
 
                   <div style="margin-top: 10px;">
                     {% if product.category %}
@@ -765,6 +735,15 @@
     </div>
   </div>
 
+  <!-- نافذة فتح الصورة الكبيرة -->
+  <div id="vireli-lightbox" onclick="closePhotoModal(event)">
+    <div class="vireli-lightbox-inner">
+      <button type="button" class="vireli-lightbox-close" onclick="closePhotoModal(event)" aria-label="Close">&times;</button>
+      <img id="vireli-lightbox-img" src="" alt="" />
+      <p id="vireli-lightbox-caption"></p>
+    </div>
+  </div>
+
   <script>
     // إخفاء شاشة البداية بعد 2.7 ثانية
     window.addEventListener("load", function () {
@@ -784,43 +763,79 @@
     // رقم الواتساب الأساسي الموحّد لكل الطلبات (يبقى مخفياً عن واجهة الزبون)
     const PRIMARY_RECEIVER_NUMBER = "96170000000";
 
-    // صور متعددة لجزدان الكروشيه لنفس القطعة
-    const walletImages = [
-      "{% static 'images/wallet-1.jpg' %}",
-      "{% static 'images/wallet-2.jpg' %}"
-    ];
-    const WALLET_PRICE = 15.00;
-    let walletIndex = 0;
+    // تقليب صور بطاقة المنتج وفتحها
+    function syncProductCardGallery(card) {
+      const thumbs = Array.from(card.querySelectorAll("[data-gallery-photo]"));
+      const controls = card.querySelector("[data-slide-controls]");
+      const counter = card.querySelector("[data-slide-counter]");
+      const thumbsRow = card.querySelector("[data-thumbs-row]");
+      const mainImg = card.querySelector("img.main-product-img");
 
-    function updateWalletSlide() {
-      const imgEl = document.getElementById("wallet-slide-img");
-      const indEl = document.getElementById("wallet-slide-indicator");
-      if (imgEl && walletImages[walletIndex]) {
-        imgEl.src = walletImages[walletIndex];
+      if (thumbs.length <= 1) {
+        if (controls) controls.style.display = "none";
+        if (thumbsRow && thumbs.length === 0) thumbsRow.style.display = "none";
+        return;
       }
-      if (indEl) {
-        indEl.textContent = `${walletIndex + 1} / ${walletImages.length}`;
+
+      if (controls) controls.style.display = "flex";
+      let idx = parseInt(card.dataset.photoIndex || "0", 10);
+      if (isNaN(idx) || idx < 0 || idx >= thumbs.length) idx = 0;
+      card.dataset.photoIndex = String(idx);
+
+      if (mainImg && thumbs[idx]) {
+        mainImg.src = thumbs[idx].getAttribute("src");
+      }
+      if (counter) {
+        counter.textContent = `${idx + 1} / ${thumbs.length}`;
       }
     }
 
-    window.prevWalletSlide = function () {
-      walletIndex = (walletIndex - 1 + walletImages.length) % walletImages.length;
-      updateWalletSlide();
-    };
-
-    window.nextWalletSlide = function () {
-      walletIndex = (walletIndex + 1) % walletImages.length;
-      updateWalletSlide();
-    };
-
-    window.switchProductImage = function (thumbEl, newSrc) {
-      const card = thumbEl.closest(".product-card");
+    window.stepProductCardSlide = function (btnEl, delta) {
+      const card = btnEl.closest("[data-product-card]");
       if (!card) return;
-      const mainImg = card.querySelector("img.main-product-img");
-      if (mainImg) {
-        mainImg.src = newSrc;
+      const thumbs = Array.from(card.querySelectorAll("[data-gallery-photo]"));
+      if (thumbs.length <= 1) return;
+      let idx = parseInt(card.dataset.photoIndex || "0", 10);
+      if (isNaN(idx)) idx = 0;
+      idx = (idx + delta + thumbs.length) % thumbs.length;
+      card.dataset.photoIndex = String(idx);
+      syncProductCardGallery(card);
+    };
+
+    window.selectProductCardPhoto = function (thumbEl, newSrc) {
+      const card = thumbEl.closest("[data-product-card]");
+      if (!card) return;
+      const thumbs = Array.from(card.querySelectorAll("[data-gallery-photo]"));
+      const idx = thumbs.indexOf(thumbEl);
+      if (idx !== -1) {
+        card.dataset.photoIndex = String(idx);
+        syncProductCardGallery(card);
+      } else {
+        const mainImg = card.querySelector("img.main-product-img");
+        if (mainImg) mainImg.src = newSrc;
       }
     };
+
+    window.openPhotoModal = function (src, caption) {
+      const modal = document.getElementById("vireli-lightbox");
+      const img = document.getElementById("vireli-lightbox-img");
+      const cap = document.getElementById("vireli-lightbox-caption");
+      if (!modal || !img || !src) return;
+      img.src = src;
+      img.alt = caption || "";
+      if (cap) cap.textContent = caption || "";
+      modal.style.display = "flex";
+    };
+
+    window.closePhotoModal = function (event) {
+      const modal = document.getElementById("vireli-lightbox");
+      if (!modal) return;
+      if (event.target === modal || event.target.classList.contains("vireli-lightbox-close")) {
+        modal.style.display = "none";
+      }
+    };
+
+    document.querySelectorAll("[data-product-card]").forEach(syncProductCardGallery);
 
     const translations = {
       ar: {
@@ -831,9 +846,6 @@
         refreshBtn: "↻ تحديث الصفحة",
         brandTitle: "حقيبة كلاسيكية Crochet bags",
         brandSub: "تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.",
-        walletTag: "كروشيه يدوي",
-        walletTitle: "جزدان كروشيه أنيق",
-        walletDesc: "تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.",
         orderDetailsTitle: "تفاصيل الطلب",
         emptyCart: "لم تختر منتجات بعد.",
         nameLabel: "الاسم",
@@ -868,9 +880,6 @@
         refreshBtn: "↻ Refresh Page",
         brandTitle: "Classic Crochet Bags",
         brandSub: "Carefully curated pieces blending classic elegance with warm handmade crochet.",
-        walletTag: "Handmade Crochet",
-        walletTitle: "Classic Crochet Wallet",
-        walletDesc: "Soft design made to pair easily with everyday crochet bags.",
         orderDetailsTitle: "Order Details",
         emptyCart: "No items selected yet.",
         nameLabel: "Name",
@@ -960,10 +969,6 @@
       renderCart();
       statusMsgEl.textContent = t().addedMsg(name);
     }
-
-    window.addWalletToCart = function () {
-      addItemToCart("wallet-crochet-01", t().walletTitle, WALLET_PRICE);
-    };
 
     function renderCart() {
       const dict = t();
@@ -1061,7 +1066,6 @@
     });
 
     applyStaticTranslations();
-    updateWalletSlide();
     renderCart();
   </script>
 </body>
