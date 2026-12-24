@@ -174,12 +174,19 @@
       }
     }
 
-    /* شريط اختيار اللغة */
-    .lang-bar {
+    /* شريط اللغة وتحديث الصفحة */
+    .top-bar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 8px;
     }
 
     .lang-btn {
@@ -244,7 +251,7 @@
       box-shadow: 0 4px 14px rgba(181, 101, 125, 0.1);
     }
 
-    /* بطاقة جزدان كروشيه مميز */
+    /* بطاقة جزدان كروشيه مميز مع تقليب الصور وطلب مباشر كوحدة واحدة */
     .wallet-showcase {
       background: linear-gradient(125deg, #ffffff 0%, var(--bg-soft) 100%);
       border: 1px solid var(--border-pink);
@@ -259,25 +266,31 @@
       gap: 16px;
     }
 
-    .wallet-visual {
-      width: 96px;
-      height: 74px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--pink-light), var(--pink-accent));
-      border: 1px solid var(--border-pink);
+    .wallet-gallery {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      color: var(--wine-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      box-shadow: 0 6px 16px rgba(181, 101, 125, 0.16);
+      gap: 6px;
       flex-shrink: 0;
     }
 
+    .wallet-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wallet-img {
+      width: 112px;
+      height: 86px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-soft);
+    }
+
     .wallet-info {
-      flex: 1 1 260px;
+      flex: 1 1 240px;
     }
 
     .wallet-tag {
@@ -298,10 +311,21 @@
       color: var(--wine-dark);
     }
 
+    .wallet-price {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-top: 4px;
+    }
+
     .wallet-desc {
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    .wallet-action {
+      min-width: 135px;
     }
 
     /* تخطيط الصفحة: تفاصيل الطلب + المنتجات */
@@ -497,6 +521,22 @@
       transform: scale(1.02);
     }
 
+    .thumbs-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--border-pink);
+    }
+
     .product-cat {
       display: inline-block;
       background: var(--bg-soft);
@@ -560,10 +600,15 @@
   </div>
 
   <div class="page-wrapper">
-    <!-- أزرار اختيار اللغة للزبون -->
-    <div class="lang-bar">
-      <button type="button" class="lang-btn active" id="btn-lang-ar" onclick="setLanguage('ar')">العربية</button>
-      <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">English</button>
+    <!-- أزرار تحديث الصفحة واختيار اللغة -->
+    <div class="top-bar">
+      <button type="button" class="lang-btn" onclick="refreshStorePage()" data-i18n="refreshBtn">
+        ↻ تحديث الصفحة
+      </button>
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" id="btn-lang-ar" onclick="setLanguage('ar')">العربية</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">English</button>
+      </div>
     </div>
 
     <header>
@@ -576,18 +621,35 @@
       <div class="badge-pink" id="cart-count-badge">0 طلب</div>
     </header>
 
-    <!-- جزدان كروشيه بجانب الواجهة -->
+    <!-- بطاقة جزدان كروشيه: تقليب عدة صور لنفس القطعة وطلبها كوحدة واحدة -->
     <section class="wallet-showcase" aria-label="Crochet Wallet">
-      <div class="wallet-visual">
-        <span>CROCHET</span>
-        <span>WALLET</span>
+      <div class="wallet-gallery">
+        <div class="wallet-slider-row">
+          <button type="button" class="qty-btn" onclick="prevWalletSlide()" aria-label="Previous photo">◀</button>
+          <img
+            id="wallet-slide-img"
+            class="wallet-img"
+            src="{% static 'images/wallet-1.jpg' %}"
+            alt="جزدان كروشيه أنيق"
+          />
+          <button type="button" class="qty-btn" onclick="nextWalletSlide()" aria-label="Next photo">▶</button>
+        </div>
+        <span id="wallet-slide-indicator" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">1 / 2</span>
       </div>
+
       <div class="wallet-info">
         <span class="wallet-tag" data-i18n="walletTag">كروشيه يدوي</span>
         <h2 class="wallet-title" data-i18n="walletTitle">جزدان كروشيه أنيق</h2>
+        <div class="wallet-price">15.00</div>
         <p class="wallet-desc" data-i18n="walletDesc">
           تصميم ناعم ومناسب لتنسيقه مع حقائب الكروشيه اليومية.
         </p>
+      </div>
+
+      <div class="wallet-action">
+        <button type="button" class="btn-order" onclick="addWalletToCart()" data-i18n="orderNowBtn">
+          اطلب الآن
+        </button>
       </div>
     </section>
 
@@ -645,12 +707,36 @@
               <article class="product-card">
                 <div>
                   {% if product.image %}
-                    <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}" />
+                    <img class="product-img main-product-img" src="{{ product.image.url }}" alt="{{ product.name }}" />
                   {% else %}
-                    <div class="product-img" style="display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-weight:700;">
+                    <div class="product-img main-product-img" style="display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-weight:700;">
                       VIRELI
                     </div>
                   {% endif %}
+
+                  {% if product.images.all %}
+                    <div class="thumbs-row">
+                      {% if product.image %}
+                        <img
+                          src="{{ product.image.url }}"
+                          alt="{{ product.name }}"
+                          class="thumb-img"
+                          onclick="switchProductImage(this, '{{ product.image.url|escapejs }}')"
+                        />
+                      {% endif %}
+                      {% for extra in product.images.all %}
+                        {% if extra.image %}
+                          <img
+                            src="{{ extra.image.url }}"
+                            alt="{{ product.name }}"
+                            class="thumb-img"
+                            onclick="switchProductImage(this, '{{ extra.image.url|escapejs }}')"
+                          />
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+
                   <div style="margin-top: 10px;">
                     {% if product.category %}
                       <span class="product-cat">{{ product.category }}</span>
@@ -690,8 +776,51 @@
       }, 2700);
     });
 
+    // تحديث الصفحة مباشرة
+    window.refreshStorePage = function () {
+      window.location.reload();
+    };
+
     // رقم الواتساب الأساسي الموحّد لكل الطلبات (يبقى مخفياً عن واجهة الزبون)
     const PRIMARY_RECEIVER_NUMBER = "78958607";
+
+    // صور متعددة لجزدان الكروشيه لنفس القطعة
+    const walletImages = [
+      "{% static 'images/wallet-1.jpg' %}",
+      "{% static 'images/wallet-2.jpg' %}"
+    ];
+    const WALLET_PRICE = 15.00;
+    let walletIndex = 0;
+
+    function updateWalletSlide() {
+      const imgEl = document.getElementById("wallet-slide-img");
+      const indEl = document.getElementById("wallet-slide-indicator");
+      if (imgEl && walletImages[walletIndex]) {
+        imgEl.src = walletImages[walletIndex];
+      }
+      if (indEl) {
+        indEl.textContent = `${walletIndex + 1} / ${walletImages.length}`;
+      }
+    }
+
+    window.prevWalletSlide = function () {
+      walletIndex = (walletIndex - 1 + walletImages.length) % walletImages.length;
+      updateWalletSlide();
+    };
+
+    window.nextWalletSlide = function () {
+      walletIndex = (walletIndex + 1) % walletImages.length;
+      updateWalletSlide();
+    };
+
+    window.switchProductImage = function (thumbEl, newSrc) {
+      const card = thumbEl.closest(".product-card");
+      if (!card) return;
+      const mainImg = card.querySelector("img.main-product-img");
+      if (mainImg) {
+        mainImg.src = newSrc;
+      }
+    };
 
     const translations = {
       ar: {
@@ -699,6 +828,7 @@
         dir: "rtl",
         pageTitle: "VIRELI | متجر الحقائب اليدوية",
         splashSub: "أناقة تُصنع بحب",
+        refreshBtn: "↻ تحديث الصفحة",
         brandTitle: "حقيبة كلاسيكية Crochet bags",
         brandSub: "تشكيلة مختارة بعناية تجمع بين أناقة الطابع الكلاسيكي ولمسة الحياكة اليدوية الدافئة.",
         walletTag: "كروشيه يدوي",
@@ -722,7 +852,7 @@
         addedMsg: (name) => `تمت إضافة "${name}" إلى الطلب.`,
         selectProductMsg: "يرجى اختيار منتج واحد على الأقل قبل الإرسال.",
         fillFieldsMsg: "يرجى تعبئة الاسم والعنوان ورقم الهاتف.",
-        openingWaMsg: "تم تجهيز الطلب على الرقم الأساسي وجارٍ فتح واتساب...",
+        openingWaMsg: "تم تجهيز الطلب وجارٍ فتح واتساب وتحديث الصفحة...",
         waHeader: "طلب جديد - متجر VIRELI",
         waName: "الاسم",
         waAddress: "العنوان",
@@ -735,6 +865,7 @@
         dir: "ltr",
         pageTitle: "VIRELI | Handmade Bags Store",
         splashSub: "Elegance crafted with love",
+        refreshBtn: "↻ Refresh Page",
         brandTitle: "Classic Crochet Bags",
         brandSub: "Carefully curated pieces blending classic elegance with warm handmade crochet.",
         walletTag: "Handmade Crochet",
@@ -758,7 +889,7 @@
         addedMsg: (name) => `"${name}" added to your order.`,
         selectProductMsg: "Please select at least one product before sending.",
         fillFieldsMsg: "Please enter your name, address, and phone number.",
-        openingWaMsg: "Order prepared and opening WhatsApp...",
+        openingWaMsg: "Order prepared, opening WhatsApp and refreshing page...",
         waHeader: "New Order - VIRELI Store",
         waName: "Name",
         waAddress: "Address",
@@ -818,6 +949,22 @@
       renderCart();
     };
 
+    function addItemToCart(id, name, price) {
+      const numericPrice = parseFloat(price || 0);
+      const existing = cart.find((i) => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price: numericPrice, qty: 1 });
+      }
+      renderCart();
+      statusMsgEl.textContent = t().addedMsg(name);
+    }
+
+    window.addWalletToCart = function () {
+      addItemToCart("wallet-crochet-01", t().walletTitle, WALLET_PRICE);
+    };
+
     function renderCart() {
       const dict = t();
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -861,18 +1008,7 @@
 
     document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
       btn.addEventListener("click", function () {
-        const id = this.dataset.id;
-        const name = this.dataset.name;
-        const price = parseFloat(this.dataset.price || 0);
-
-        const existing = cart.find((i) => i.id === id);
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push({ id, name, price, qty: 1 });
-        }
-        renderCart();
-        statusMsgEl.textContent = t().addedMsg(name);
+        addItemToCart(this.dataset.id, this.dataset.name, this.dataset.price);
       });
     });
 
@@ -918,9 +1054,14 @@
       const waUrl = buildWhatsAppUrl(name, address, rawPhone);
       statusMsgEl.textContent = dict.openingWaMsg;
       window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      setTimeout(function () {
+        window.location.reload();
+      }, 600);
     });
 
     applyStaticTranslations();
+    updateWalletSlide();
     renderCart();
   </script>
 </body>
