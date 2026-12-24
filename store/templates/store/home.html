@@ -259,8 +259,13 @@
       align-items: start;
     }
 
+    .store-layout.no-order-panel {
+      grid-template-columns: 1fr;
+    }
+
     @media (max-width: 900px) {
-      .store-layout {
+      .store-layout,
+      .store-layout.no-order-panel {
         grid-template-columns: 1fr;
       }
     }
@@ -271,6 +276,10 @@
       border-radius: 22px;
       padding: 22px;
       box-shadow: var(--shadow-soft);
+    }
+
+    #order-panel {
+      display: none;
     }
 
     .panel-title {
@@ -609,9 +618,9 @@
       <div class="badge-pink" id="cart-count-badge">0 طلب</div>
     </header>
 
-    <div class="store-layout">
-      <!-- قسم تفاصيل الطلب -->
-      <aside class="panel">
+    <div class="store-layout no-order-panel" id="store-layout">
+      <!-- قسم تفاصيل الطلب: مخفي عند فتح الصفحة ولا يظهر إلا بعد الضغط على "اطلب الآن" -->
+      <aside class="panel" id="order-panel">
         <h2 class="panel-title" data-i18n="orderDetailsTitle">تفاصيل الطلب</h2>
 
         <form id="order-form" method="post" action="">
@@ -761,7 +770,7 @@
     };
 
     // رقم الواتساب الأساسي الموحّد لكل الطلبات (يبقى مخفياً عن واجهة الزبون)
-    const PRIMARY_RECEIVER_NUMBER = "78958607";
+    const PRIMARY_RECEIVER_NUMBER = "96170000000";
 
     // تقليب صور بطاقة المنتج وفتحها
     function syncProductCardGallery(card) {
@@ -917,12 +926,24 @@
 
     let cart = [];
 
+    const orderPanelEl = document.getElementById("order-panel");
+    const storeLayoutEl = document.getElementById("store-layout");
     const cartItemsEl = document.getElementById("cart-items");
     const cartTotalEl = document.getElementById("cart-total");
     const cartCountBadgeEl = document.getElementById("cart-count-badge");
     const statusMsgEl = document.getElementById("status-msg");
     const orderFormEl = document.getElementById("order-form");
     const addressInputEl = document.getElementById("customer-address");
+
+    function syncOrderPanelVisibility() {
+      const hasItems = cart.length > 0;
+      if (orderPanelEl) {
+        orderPanelEl.style.display = hasItems ? "block" : "none";
+      }
+      if (storeLayoutEl) {
+        storeLayoutEl.classList.toggle("no-order-panel", !hasItems);
+      }
+    }
 
     function applyStaticTranslations() {
       const dict = t();
@@ -968,6 +989,9 @@
       }
       renderCart();
       statusMsgEl.textContent = t().addedMsg(name);
+      if (orderPanelEl) {
+        orderPanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     function renderCart() {
@@ -977,6 +1001,7 @@
 
       cartCountBadgeEl.textContent = totalQty === 1 ? dict.singleOrder : dict.multiOrders(totalQty);
       cartTotalEl.textContent = totalPrice.toFixed(2);
+      syncOrderPanelVisibility();
 
       if (cart.length === 0) {
         cartItemsEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">${dict.emptyCart}</p>`;
