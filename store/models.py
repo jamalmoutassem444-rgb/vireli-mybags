@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Product(models.Model):
     CATEGORY_CHOICES = [
         ("bags", "حقائب"),
@@ -8,7 +9,10 @@ class Product(models.Model):
 
     name = models.CharField("اسم المنتج", max_length=200)
     category = models.CharField(
-        "القسم", max_length=20, choices=CATEGORY_CHOICES, default="bags"
+        "القسم",
+        max_length=20,
+        choices=CATEGORY_CHOICES,
+        default="bags",
     )
     price = models.DecimalField("السعر", max_digits=10, decimal_places=2)
     description = models.TextField("الوصف", blank=True)
@@ -18,3 +22,16 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ProductImage(models.Model):
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="images",
+        verbose_name="المنتج",
+    )
+    image = models.ImageField("صورة إضافية", upload_to="products/")
+
+    def __str__(self):
+        return f"{self.product.name} - صورة إضافية"
