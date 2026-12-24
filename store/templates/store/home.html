@@ -65,7 +65,7 @@
       transform: rotate(-12deg) scale(1.15);
     }
 
-    /* شاشة البداية (تظهر لمدة 2.7 ثانية تقريباً مع كلمة VIRELI كبيرة) */
+    /* شاشة البداية (تظهر لمدة ثانية واحدة) */
     #splash-screen {
       position: fixed;
       inset: 0;
@@ -76,7 +76,7 @@
       justify-content: center;
       z-index: 9999;
       opacity: 1;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     #splash-screen.hide {
@@ -94,7 +94,7 @@
       background: rgba(255, 248, 250, 0.08);
       border: 1px solid rgba(244, 214, 220, 0.42);
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
-      animation: splashEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: splashEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .splash-word-en {
@@ -113,7 +113,7 @@
       height: 2.5px;
       border-radius: 999px;
       background: linear-gradient(90deg, transparent, var(--pink-light), var(--pink-accent), transparent);
-      animation: lineExpand 1.15s ease forwards;
+      animation: lineExpand 0.8s ease forwards;
     }
 
     .splash-sub {
@@ -587,7 +587,7 @@
     <span>VIRELI</span><span>VIRELI</span><span>VIRELI</span><span>VIRELI</span>
   </div>
 
-  <!-- شاشة البداية (تظهر لمدة 2.7 ثانية تقريباً مع كلمة VIRELI كبيرة) -->
+  <!-- شاشة البداية (تظهر لمدة ثانية واحدة) -->
   <div id="splash-screen">
     <div class="splash-brand-box">
       <div class="splash-word-en">VIRELI</div>
@@ -676,6 +676,7 @@
                       class="product-img main-product-img"
                       src="{{ product.image.url }}"
                       alt="{{ product.name }}"
+                      loading="lazy"
                       onclick="openPhotoModal(this.src, '{{ product.name|escapejs }}')"
                     />
                   {% else %}
@@ -699,6 +700,7 @@
                         src="{{ product.image.url }}"
                         alt="{{ product.name }}"
                         class="thumb-img"
+                        loading="lazy"
                         data-gallery-photo
                         onclick="selectProductCardPhoto(this, '{{ product.image.url|escapejs }}')"
                       />
@@ -709,6 +711,7 @@
                           src="{{ extra.image.url }}"
                           alt="{{ product.name }}"
                           class="thumb-img"
+                          loading="lazy"
                           data-gallery-photo
                           onclick="selectProductCardPhoto(this, '{{ extra.image.url|escapejs }}')"
                         />
@@ -754,14 +757,14 @@
   </div>
 
   <script>
-    // إخفاء شاشة البداية بعد 2.7 ثانية
-    window.addEventListener("load", function () {
+    // إخفاء شاشة البداية بعد ثانية واحدة دون انتظار تحميل جميع الصور
+    document.addEventListener("DOMContentLoaded", function () {
       setTimeout(function () {
         const splash = document.getElementById("splash-screen");
         if (splash) {
           splash.classList.add("hide");
         }
-      }, 2700);
+      }, 1000);
     });
 
     // تحديث الصفحة مباشرة
