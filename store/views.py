@@ -3,7 +3,7 @@ from .models import Product
 
 
 def home(request):
-    products = Product.objects.order_by("-created_at")
+    products = Product.objects.prefetch_related("images").order_by("-created_at")
     return render(
         request,
         "store/home.html",
