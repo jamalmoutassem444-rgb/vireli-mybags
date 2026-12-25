@@ -312,6 +312,22 @@
       font-size: 0.92rem;
     }
 
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
     .qty-controls {
       display: flex;
       align-items: center;
@@ -733,6 +749,7 @@
                   data-id="{{ product.id }}"
                   data-name="{{ product.name|escapejs }}"
                   data-price="{{ product.price }}"
+                  data-image="{% if product.image %}{{ product.image.url|escapejs }}{% endif %}"
                   data-i18n="orderNowBtn"
                 >
                   اطلب الآن
@@ -782,10 +799,14 @@
       const counter = card.querySelector("[data-slide-counter]");
       const thumbsRow = card.querySelector("[data-thumbs-row]");
       const mainImg = card.querySelector("img.main-product-img");
+      const orderBtn = card.querySelector(".add-to-cart-btn");
 
       if (thumbs.length <= 1) {
         if (controls) controls.style.display = "none";
         if (thumbsRow && thumbs.length === 0) thumbsRow.style.display = "none";
+        if (mainImg && orderBtn && mainImg.getAttribute("src")) {
+          orderBtn.dataset.image = mainImg.getAttribute("src");
+        }
         return;
       }
 
@@ -795,7 +816,11 @@
       card.dataset.photoIndex = String(idx);
 
       if (mainImg && thumbs[idx]) {
-        mainImg.src = thumbs[idx].getAttribute("src");
+        const activeSrc = thumbs[idx].getAttribute("src");
+        mainImg.src = activeSrc;
+        if (orderBtn && activeSrc) {
+          orderBtn.dataset.image = activeSrc;
+        }
       }
       if (counter) {
         counter.textContent = `${idx + 1} / ${thumbs.length}`;
@@ -825,6 +850,8 @@
       } else {
         const mainImg = card.querySelector("img.main-product-img");
         if (mainImg) mainImg.src = newSrc;
+        const orderBtn = card.querySelector(".add-to-cart-btn");
+        if (orderBtn && newSrc) orderBtn.dataset.image = newSrc;
       }
     };
 
@@ -882,6 +909,7 @@
         waAddress: "العنوان",
         waPhone: "رقم الهاتف",
         waProducts: "المنتجات",
+        waPhoto: "صورة المنتج",
         waTotal: "المجموع"
       },
       en: {
@@ -916,6 +944,7 @@
         waAddress: "Address",
         waPhone: "Phone",
         waProducts: "Products",
+        waPhoto: "Product Image",
         waTotal: "Total"
       }
     };
@@ -937,6 +966,15 @@
     const statusMsgEl = document.getElementById("status-msg");
     const orderFormEl = document.getElementById("order-form");
     const addressInputEl = document.getElementById("customer-address");
+
+    function toAbsoluteUrl(rawUrl) {
+      if (!rawUrl) return "";
+      try {
+        return new URL(rawUrl, window.location.origin).href;
+      } catch (e) {
+        return rawUrl;
+      }
+    }
 
     function syncOrderPanelVisibility() {
       const hasItems = cart.length > 0;
@@ -982,13 +1020,14 @@
       renderCart();
     };
 
-    function addItemToCart(id, name, price) {
+    function addItemToCart(id, name, price, image) {
       const numericPrice = parseFloat(price || 0);
       const existing = cart.find((i) => i.id === id);
       if (existing) {
         existing.qty += 1;
+        if (image) existing.image = image;
       } else {
-        cart.push({ id, name, price: numericPrice, qty: 1 });
+        cart.push({ id, name, price: numericPrice, qty: 1, image: image || "" });
       }
       renderCart();
       statusMsgEl.textContent = t().addedMsg(name);
@@ -1015,9 +1054,12 @@
         .map(
           (item, index) => `
           <div class="cart-item">
-            <div>
-              <strong>${item.name}</strong>
-              <div style="font-size: 0.82rem; color: var(--text-muted);">${(parseFloat(item.price || 0) * item.qty).toFixed(2)}</div>
+            <div class="cart-item-left">
+              ${item.image ? `<img src="${item.image}" alt="${item.name}" class="cart-item-thumb" loading="lazy" onclick="openPhotoModal(this.src, '${item.name.replace(/'/g, "\\'")}')" />` : ""}
+              <div>
+                <strong>${item.name}</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">${(parseFloat(item.price || 0) * item.qty).toFixed(2)}</div>
+              </div>
             </div>
             <div class="qty-controls">
               <button type="button" class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
@@ -1041,7 +1083,10 @@
 
     document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
       btn.addEventListener("click", function () {
-        addItemToCart(this.dataset.id, this.dataset.name, this.dataset.price);
+        const card = this.closest("[data-product-card]");
+        const mainImg = card ? card.querySelector("img.main-product-img") : null;
+        const currentImg = (mainImg && mainImg.getAttribute("src")) || this.dataset.image || "";
+        addItemToCart(this.dataset.id, this.dataset.name, this.dataset.price, currentImg);
       });
     });
 
@@ -1049,7 +1094,11 @@
       const dict = t();
       const formattedCustomerPhone = rawPhone.startsWith("961") ? `+${rawPhone}` : `+961${rawPhone}`;
       const itemsLines = cart
-        .map((i) => `- ${i.name} × ${i.qty} (${(i.price * i.qty).toFixed(2)})`)
+        .map((i) => {
+          const absImg = toAbsoluteUrl(i.image);
+          const photoLine = absImg ? `\n   ${dict.waPhoto}: ${absImg}` : "";
+          return `- ${i.name} × ${i.qty} (${(i.price * i.qty).toFixed(2)})${photoLine}`;
+        })
         .join("\n");
       const totalPrice = cart
         .reduce((sum, i) => sum + i.qty * parseFloat(i.price || 0), 0)
