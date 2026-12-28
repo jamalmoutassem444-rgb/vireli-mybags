@@ -14,8 +14,14 @@ DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = [
     'vireli-mybags-2.onrender.com',
     '.onrender.com',
+    '.vercel.app',
     'localhost',
     '127.0.0.1',
+]
+
+vercel_url = os.environ.get('VERCEL_URL')
+if vercel_url and vercel_url not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(vercel_url)
 ]
 
 INSTALLED_APPS = [
